@@ -372,47 +372,53 @@ export default function Home() {
           <div className="xl:ml-36 max-w-[1100px] mx-auto space-y-12 lg:space-y-16 relative">
             
             {steps.map((item, idx) => {
-              const isEven = idx % 2 === 0; // even (0, 2, 4): Left side, odd (1, 3): Right side
-              
+              const isEven = idx % 2 === 0;
+
               return (
                 <div key={idx} className="relative">
-                  
-                  {/* Step Card Container */}
-                  <div className={`flex flex-col sm:flex-row items-start gap-6 max-w-[540px] ${isEven ? 'mr-auto' : 'ml-auto'}`}>
-                    
-                    {/* Round Soft-Green Icon Circle */}
-                    <div className="relative shrink-0">
-                      <div className="w-24 h-24 rounded-full bg-[#EBF7EE] border border-primary-green/20 flex items-center justify-center shadow-xs">
-                        {item.icon}
+
+                  {/* Step Card — scroll-triggered, slides in from alternating sides */}
+                  <FadeIn
+                    direction={isEven ? "right" : "left"}
+                    delay={0.1}
+                  >
+                    <div className={`flex flex-col sm:flex-row items-start gap-6 max-w-[540px] ${isEven ? 'mr-auto' : 'ml-auto'}`}>
+
+                      {/* Round Soft-Green Icon Circle */}
+                      <div className="relative shrink-0">
+                        <div className="w-24 h-24 rounded-full bg-[#EBF7EE] border border-primary-green/20 flex items-center justify-center shadow-xs">
+                          {item.icon}
+                        </div>
                       </div>
-                    </div>
 
-                    {/* Step Content Block */}
-                    <div className="space-y-2 text-left">
-                      <div className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-full bg-[#EBF7EE] border border-primary-green/40 text-primary-green font-extrabold text-sm flex items-center justify-center shrink-0">
-                          {item.num}
-                        </span>
-                        <h3 className="text-2xl font-extrabold text-[#0F2D5C]">
-                          {item.title}
-                        </h3>
+                      {/* Step Content Block */}
+                      <div className="space-y-2 text-left">
+                        <div className="flex items-center gap-3">
+                          <span className="w-8 h-8 rounded-full bg-[#EBF7EE] border border-primary-green/40 text-primary-green font-extrabold text-sm flex items-center justify-center shrink-0">
+                            {item.num}
+                          </span>
+                          <h3 className="text-2xl font-extrabold text-[#0F2D5C]">
+                            {item.title}
+                          </h3>
+                        </div>
+                        <p className="text-slate-600 text-sm leading-relaxed font-normal">
+                          {item.desc}
+                        </p>
                       </div>
-                      <p className="text-slate-600 text-sm leading-relaxed font-normal">
-                        {item.desc}
-                      </p>
+
                     </div>
+                  </FadeIn>
 
-                  </div>
-
-                  {/* Green Dashed L-Curved Connecting Line with Arrow */}
+                  {/* Arrow — draws itself after step appears */}
                   {idx < steps.length - 1 && (
-                    <div className="hidden lg:block absolute z-0 pointer-events-none"
+                    <div
+                      className="hidden lg:block absolute z-0 pointer-events-none"
                       style={{
                         top: isEven ? "85px" : "45px",
                         left: isEven ? "530px" : "auto",
                         right: isEven ? "auto" : "580px",
                         width: "380px",
-                        height: "160px"
+                        height: "160px",
                       }}
                     >
                       <svg className="w-full h-full" viewBox="0 0 210 160" fill="none">
@@ -425,29 +431,23 @@ export default function Home() {
                           </marker>
                         </defs>
 
-                        {isEven ? (
-                          // Left to Right Curve (Bottom-Right of Text -> Top of Next Icon)
-                          <path
-                            d="M 10 10 H 270 A 20 20 0 0 1 280 30 V 100"
-                            stroke="#16A34A"
-                            strokeWidth="2"
-                            strokeDasharray="6 6"
-                            fill="none"
-                            markerStart={`url(#dot-green-${idx})`}
-                            markerEnd={`url(#arrowhead-green-${idx})`}
-                          />
-                        ) : (
-                          // Right to Left Curve (Bottom-Left of Text -> Top of Next Icon)
-                          <path
-                            d="M 280 10 H 20 A 20 20 0 0 0 5 30 V 100"
-                            stroke="#16A34A"
-                            strokeWidth="2"
-                            strokeDasharray="6 6"
-                            fill="none"
-                            markerStart={`url(#dot-green-${idx})`}
-                            markerEnd={`url(#arrowhead-green-${idx})`}
-                          />
-                        )}
+                        <motion.path
+                          d={
+                            isEven
+                              ? "M 10 10 H 270 A 20 20 0 0 1 280 30 V 100"
+                              : "M 280 10 H 20 A 20 20 0 0 0 5 30 V 100"
+                          }
+                          stroke="#16A34A"
+                          strokeWidth="2"
+                          strokeDasharray="6 6"
+                          fill="none"
+                          markerStart={`url(#dot-green-${idx})`}
+                          markerEnd={`url(#arrowhead-green-${idx})`}
+                          initial={{ strokeDashoffset: 360, opacity: 0 }}
+                          whileInView={{ strokeDashoffset: 0, opacity: 1 }}
+                          viewport={{ once: true, margin: "-60px" }}
+                          transition={{ duration: 0.7, ease: "easeInOut", delay: 0.2 }}
+                        />
                       </svg>
                     </div>
                   )}
