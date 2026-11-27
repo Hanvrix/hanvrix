@@ -166,7 +166,7 @@ export default function Home() {
               <FadeIn direction="up">
                 <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
                   <span className="w-2.5 h-2.5 rounded-full bg-primary-green animate-pulse"></span>
-                  <span className="text-gray-200 uppercase tracking-widest text-[12px] font-semibold">Salem&apos;s Premier Software & IT Company</span>
+                  <span className="text-gray-200 uppercase tracking-widest text-[12px] font-semibold">Every Day Is Yours</span>
                   <div className="hidden sm:flex items-center gap-1.5 ml-2 border-l border-white/10 pl-3">
                     {headlines.map((_, idx) => (
                       <button
@@ -346,105 +346,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. WHY CHOOSE US (CHOOSE SECTION) */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            {/* Left Column (Heading, Paragraph & Metrics) */}
-            <div className="lg:col-span-5 space-y-6 text-left">
-              <FadeIn direction="up">
-                <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#DCFCE7] text-primary-green-dark font-bold text-xs uppercase tracking-wider">
-                  WHY CHOOSE US
-                </span>
-              </FadeIn>
-
-              <FadeIn direction="up" delay={0.1}>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F2D5C] tracking-tight leading-[1.15]">
-                  Helping Your Business Grow with{" "}
-                  <span className="text-primary-green">Smart Technology</span>
-                </h2>
-                {/* Helping Your Business Grow with Technology. */}
-              </FadeIn>
-
-              <FadeIn direction="up" delay={0.2}>
-                <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
-                  {/* We don&apos;t simply build websites &amp; Apps. We build digital solutions that fuel your growth. By combining technical expertise with strategic business insight, our team delivers results-oriented platforms designed to automate, perform, and drive success. */}
-                  We don't just build websites and apps. We create digital solutions that help your business grow. Our software is simple to use, built for your needs, and designed to save time, improve efficiency, and support your success.
-                </p>
-              </FadeIn>
-            </div>
-
-            {/* Right Column (2x2 Cards Grid) */}
-            <div className="lg:col-span-7">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {chooseCards.map((card, idx) => (
-                  <FadeIn key={idx} direction="up" delay={idx * 0.1}>
-                    <div className="bg-[#F8FAFC] border border-slate-100 hover:border-primary-green/30 p-7 sm:p-8 rounded-3xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group flex flex-col h-full text-left">
-                      <div className="flex items-center gap-3.5 mb-4">
-                        <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center shrink-0 group-hover:bg-primary-green/10 transition-colors">
-                          {card.icon}
-                        </div>
-                        <h3 className="text-xl font-bold text-[#0F2D5C]">
-                          {card.title}
-                        </h3>
-                      </div>
-                      <p className="text-slate-500 text-sm leading-relaxed font-normal">
-                        {card.desc}
-                      </p>
-                    </div>
-                  </FadeIn>
-                ))}
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 3. INFINITE MARQUEE STRIP — High-Tech Emerald Theme */}
-      <div 
-        className="relative border-y border-primary-green/30 py-9 overflow-hidden select-none flex whitespace-nowrap bg-cover bg-center bg-no-repeat shadow-[0_0_30px_rgba(22,163,74,0.1)]"
-        style={{ backgroundImage: "url('/images/heroBG.png')" }}
-      >
-        {/* Dark Emerald Glow Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#061A14]/95 via-[#0B2E23]/85 to-[#061A14]/95 pointer-events-none"></div>
-
-        {/* Cyber Tech Dot Matrix Overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(#22c55e_1px,transparent_1px)] [background-size:20px_20px] opacity-15 pointer-events-none"></div>
-
-        {/* Ambient Pulsing Glow Orbs */}
-        <div className="absolute -top-12 -left-12 w-64 h-64 bg-primary-green/25 blur-3xl rounded-full pointer-events-none animate-pulse"></div>
-        <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-primary-green/25 blur-3xl rounded-full pointer-events-none"></div>
-
-        {/* Marquee Content */}
-        <div className="relative z-10 flex w-full">
-          <div className="animate-marquee flex gap-12 shrink-0 items-center pr-12">
-            {marqueeItems.map((item, idx) => (
-              <div key={idx} className="flex items-center gap-3.5 text-white font-semibold tracking-wider uppercase select-none">
-                <span className="p-2.5 rounded-xl bg-gradient-to-br from-primary-green/25 to-primary-green/10 border border-primary-green/40 text-primary-green shadow-xs backdrop-blur-md">
-                  {item.icon}
-                </span>
-                <span className="drop-shadow-sm">{item.title}</span>
-                <span className="w-2 h-2 rounded-full bg-primary-green/50 ml-8 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
-              </div>
-            ))}
-          </div>
-          <div className="animate-marquee flex gap-12 shrink-0 items-center pr-12" aria-hidden="true">
-            {marqueeItems.map((item, idx) => (
-              <div key={`dup-${idx}`} className="flex items-center gap-3.5 text-white font-semibold tracking-wider uppercase select-none">
-                <span className="p-2.5 rounded-xl bg-gradient-to-br from-primary-green/25 to-primary-green/10 border border-primary-green/40 text-primary-green shadow-xs backdrop-blur-md">
-                  {item.icon}
-                </span>
-                <span className="drop-shadow-sm">{item.title}</span>
-                <span className="w-2 h-2 rounded-full bg-primary-green/50 ml-8 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* 4. OUR PROCESS (WORKING PROCESS ZIGZAG FLOWCHART SECTION) */}
+      {/* 2. OUR PROCESS (WORKING PROCESS ZIGZAG FLOWCHART SECTION) */}
       <section className="py-20 lg:py-28 bg-white relative overflow-hidden border-t border-slate-100 min-h-[900px] flex items-center">
         <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
@@ -558,6 +460,49 @@ export default function Home() {
 
         </div>
       </section>
+
+      
+      {/* 3. INFINITE MARQUEE STRIP — High-Tech Emerald Theme */}
+      <div 
+        className="relative border-y border-primary-green/30 py-9 overflow-hidden select-none flex whitespace-nowrap bg-cover bg-center bg-no-repeat shadow-[0_0_30px_rgba(22,163,74,0.1)]"
+        style={{ backgroundImage: "url('/images/heroBG.png')" }}
+      >
+        {/* Dark Emerald Glow Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#061A14]/95 via-[#0B2E23]/85 to-[#061A14]/95 pointer-events-none"></div>
+
+        {/* Cyber Tech Dot Matrix Overlay */}
+        <div className="absolute inset-0 bg-[radial-gradient(#22c55e_1px,transparent_1px)] [background-size:20px_20px] opacity-15 pointer-events-none"></div>
+
+        {/* Ambient Pulsing Glow Orbs */}
+        <div className="absolute -top-12 -left-12 w-64 h-64 bg-primary-green/25 blur-3xl rounded-full pointer-events-none animate-pulse"></div>
+        <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-primary-green/25 blur-3xl rounded-full pointer-events-none"></div>
+
+        {/* Marquee Content */}
+        <div className="relative z-10 flex w-full">
+          <div className="animate-marquee flex gap-12 shrink-0 items-center pr-12">
+            {marqueeItems.map((item, idx) => (
+              <div key={idx} className="flex items-center gap-3.5 text-white font-semibold tracking-wider uppercase select-none">
+                <span className="p-2.5 rounded-xl bg-gradient-to-br from-primary-green/25 to-primary-green/10 border border-primary-green/40 text-primary-green shadow-xs backdrop-blur-md">
+                  {item.icon}
+                </span>
+                <span className="drop-shadow-sm">{item.title}</span>
+                <span className="w-2 h-2 rounded-full bg-primary-green/50 ml-8 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+              </div>
+            ))}
+          </div>
+          <div className="animate-marquee flex gap-12 shrink-0 items-center pr-12" aria-hidden="true">
+            {marqueeItems.map((item, idx) => (
+              <div key={`dup-${idx}`} className="flex items-center gap-3.5 text-white font-semibold tracking-wider uppercase select-none">
+                <span className="p-2.5 rounded-xl bg-gradient-to-br from-primary-green/25 to-primary-green/10 border border-primary-green/40 text-primary-green shadow-xs backdrop-blur-md">
+                  {item.icon}
+                </span>
+                <span className="drop-shadow-sm">{item.title}</span>
+                <span className="w-2 h-2 rounded-full bg-primary-green/50 ml-8 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
       {/* 5. SERVICES (WHAT WE DO — FULL WIDTH WARM PARCHMENT PAPER SECTION) */}
       <section 

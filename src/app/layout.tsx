@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import GetQuoteBadge from "@/components/ui/GetQuoteBadge";
 import FloatingActions from "@/components/ui/FloatingActions";
+import PageLoader from "@/components/ui/PageLoader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -118,6 +119,7 @@ export default function RootLayout({
             }
           `}
         </Script>
+        <PageLoader />
         <StickyNav />
         <main className="min-h-[100dvh]">
           {children}
