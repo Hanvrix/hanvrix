@@ -22,10 +22,11 @@ export default function BreadcrumbHeader({ title, pageName, parentLink }: Breadc
       {/* Dark Overlay for contrast & legibility */}
       <div className="absolute inset-0 bg-black/50 pointer-events-none"></div>
 
-      {/* Ambient background glows */}
+      {/* Ambient background glows + animated tech grid */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-primary-green/15 blur-[150px] rounded-full"></div>
-        <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-emerald-500/10 blur-[120px] rounded-full"></div>
+        <div className="hero-grid-bg absolute inset-0"></div>
+        <div className="hero-orb-1 absolute -top-32 -right-32 w-[600px] h-[600px] bg-primary-green/15 blur-[150px] rounded-full"></div>
+        <div className="hero-orb-2 absolute bottom-0 left-0 w-[350px] h-[350px] bg-emerald-500/10 blur-[120px] rounded-full"></div>
       </div>
 
       {/* Embedded nav — same as homepage */}

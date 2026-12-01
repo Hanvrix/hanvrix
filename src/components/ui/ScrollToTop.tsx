@@ -45,7 +45,7 @@ export default function ScrollToTop() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.5 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-full flex items-center justify-center cursor-pointer shadow-2xl transition-transform duration-300 hover:scale-110 active:scale-95"
+          className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center cursor-pointer shadow-2xl transition-transform duration-300 hover:scale-110 active:scale-95"
           style={{
             background: `conic-gradient(var(--brand-primary) ${scrollPercentage}%, rgba(255, 255, 255, 0.15) ${scrollPercentage}%)`,
             padding: "3px", // Creates the border thickness

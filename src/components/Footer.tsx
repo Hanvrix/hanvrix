@@ -45,7 +45,7 @@ const Footer = () => {
 
       {/* Ambient Green Glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-primary-green/10 blur-[150px] rounded-full"></div>
+        <div className="hero-orb-1 absolute -top-32 -left-32 w-[600px] h-[600px] bg-primary-green/10 blur-[150px] rounded-full"></div>
       </div>
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

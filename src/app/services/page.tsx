@@ -23,6 +23,9 @@ import Link from "next/link";
 import ServicesSlider from "@/components/ui/ServicesSlider";
 import { FadeIn } from "@/components/ui/FadeIn";
 import BreadcrumbHeader from "@/components/ui/BreadcrumbHeader";
+import ServiceStackShowcase from "@/components/ui/ServiceStackShowcase";
+import SpecializedSolutionsSection from "@/components/ui/SpecializedSolutionsSection";
+import WhyHanvrixBanner from "@/components/ui/WhyHanvrixBanner";
 import { 
   WebVectorImage, 
   MobileVectorImage, 
@@ -124,70 +127,14 @@ export default function ServicesPage() {
       {/* 1. Breadcrumb Header */}
       <BreadcrumbHeader title="Our Solutions & Capabilities" pageName="Services" />
 
-      {/* 2. Vector Illustration Capability Cards */}
-      <Section light={true} className="py-8 md:py-12">
-        <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#DCFCE7] text-primary-green-dark font-bold text-xs uppercase tracking-wider">
-            FEATURED SERVICES
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F2D5C] tracking-tight">
-            Comprehensive <span className="text-primary-green font-handwriting text-4xl sm:text-5xl lg:text-6xl font-normal inline-block">Solutions</span>
-          </h2>
-          <p className="text-slate-600 font-medium text-base sm:text-lg">
-            Direct access to our core development teams with immediate chat and call support.
-          </p>
-        </div>
+      {/* Sample: Scroll-Stacking Landscape Service Cards */}
+      <ServiceStackShowcase />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 max-w-[1360px] mx-auto">
-          {services.map((s, i) => {
-            const VectorComp = s.vector;
-            return (
-              <FadeIn key={i} delay={i * 0.08}>
-                <div className="flex flex-col h-full bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-primary-green/40 transition-all duration-300 text-center items-center justify-between group">
-                  
-                  <div className="w-full flex flex-col items-center">
-                    {/* Top Vector Illustration */}
-                    <div className="w-full h-32 sm:h-36 relative mb-4 flex items-center justify-center overflow-hidden">
-                      <VectorComp className="w-auto h-full object-contain group-hover:scale-105 transition-transform duration-500" />
-                    </div>
+      {/* Sample 2: Specialized Solutions */}
+      <SpecializedSolutionsSection />
 
-                    {/* Title & Description */}
-                    <h3 className="text-lg sm:text-xl font-black text-[#0F2D5C] tracking-tight mb-2">
-                      {s.title}
-                    </h3>
-
-                    <p className="text-slate-600 font-medium text-xs sm:text-sm leading-relaxed mb-4 max-w-xs">
-                      {s.description}
-                    </p>
-                  </div>
-
-                {/* Bottom Action Pill Buttons (Chat With Us & Call Us) */}
-                <div className="pt-3.5 border-t border-slate-100 flex items-center justify-center gap-2.5 w-full">
-                  <a
-                    href="https://wa.me/918838213390"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-full bg-primary-green hover:bg-primary-green-dark text-white font-extrabold text-xs tracking-tight shadow-md flex items-center justify-center gap-1.5 transition-all duration-300 hover:scale-105 shrink-0"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5 text-white" />
-                    <span>Chat With Us</span>
-                  </a>
-                  
-                  <a
-                    href="tel:+918838213390"
-                    className="px-4 py-2 rounded-full bg-[#0F2D5C] hover:bg-[#0A1F3F] text-white font-extrabold text-xs tracking-tight shadow-md flex items-center justify-center gap-1.5 transition-all duration-300 hover:scale-105 shrink-0"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-white" />
-                    <span>Call Us</span>
-                  </a>
-                </div>
-
-              </div>
-            </FadeIn>
-          );
-        })}
-        </div>
-      </Section>
+      {/* Sample 3: Why Hanvrix Banner */}
+      <WhyHanvrixBanner />
 
       {/* 3. Additional Specialized Services List */}
       <Section light={true} className="py-6 md:py-10">

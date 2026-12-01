@@ -147,9 +147,12 @@ export default function Home() {
         {/* Subtle Dark Overlay for contrast & text legibility */}
         <div className="absolute inset-0 bg-black/40 pointer-events-none"></div>
 
-        {/* Ambient Glow & Bottom Fade */}
+        {/* Ambient Glow, Animated Tech Grid & Bottom Fade */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-32 -right-32 w-[650px] h-[650px] bg-primary-green/15 blur-[160px] rounded-full"></div>
+          <div className="hero-grid-bg absolute inset-0"></div>
+          <div className="hero-orb-1 absolute -top-32 -right-32 w-[650px] h-[650px] bg-primary-green/15 blur-[160px] rounded-full"></div>
+          <div className="hero-orb-2 absolute -bottom-32 -left-32 w-[500px] h-[500px] bg-[#0F2D5C]/30 blur-[150px] rounded-full"></div>
+          <div className="hero-orb-3 absolute top-1/2 left-1/2 w-[420px] h-[420px] bg-primary-green/10 blur-[140px] rounded-full"></div>
           <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-[#0B0F17]"></div>
         </div>
 
@@ -166,7 +169,7 @@ export default function Home() {
               <FadeIn direction="up">
                 <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
                   <span className="w-2.5 h-2.5 rounded-full bg-primary-green animate-pulse"></span>
-                  <span className="text-gray-200 uppercase tracking-widest text-[12px] font-semibold">Salem&apos;s Premier Software & IT Company</span>
+                  <span className="text-gray-200 uppercase tracking-widest text-[12px] font-semibold">Every Day Is Yours</span>
                   <div className="hidden sm:flex items-center gap-1.5 ml-2 border-l border-white/10 pl-3">
                     {headlines.map((_, idx) => (
                       <button
@@ -182,9 +185,9 @@ export default function Home() {
                 </div>
               </FadeIn>
 
-              {/* Rotating Main Headline with Handwriting Font Format (Fixed Height - No Layout Shift) */}
+              {/* Rotating Main Headline with Handwriting Font Format (Responsive Height - No Clipping) */}
               <FadeIn direction="up" delay={0.1}>
-                <div className="h-[180px] sm:h-[220px] lg:h-[260px] xl:h-[280px] flex items-center overflow-hidden">
+                <div className="min-h-[150px] sm:min-h-[210px] lg:h-[260px] xl:h-[280px] flex items-center overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.h1
                       key={currentHeadline}
@@ -192,11 +195,11 @@ export default function Home() {
                       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                       exit={{ opacity: 0, y: -15, filter: "blur(4px)" }}
                       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] font-black text-white tracking-tight leading-[1.1]"
+                      className="text-[30px] sm:text-5xl lg:text-6xl xl:text-[68px] font-black text-white tracking-tight leading-[1.12]"
                     >
                       {headlines[currentHeadline].line1}{" "}
                       <br />
-                      <span className="text-primary-green font-handwriting text-5xl sm:text-6xl lg:text-7xl xl:text-[84px] font-normal block sm:inline leading-none">
+                      <span className="text-primary-green font-handwriting text-[40px] sm:text-6xl lg:text-7xl xl:text-[84px] font-normal block sm:inline leading-none">
                         {headlines[currentHeadline].highlight}
                       </span>
                     </motion.h1>
@@ -230,7 +233,7 @@ export default function Home() {
             {/* Right Column (Modern Interactive Software Showcase Deck) */}
             <div className="lg:col-span-5 relative">
               <FadeIn direction="left" delay={0.3}>
-                <div className="relative border border-white/10 rounded-2xl bg-white/5 backdrop-blur-xl p-6 shadow-2xl space-y-6">
+                <div className="animate-float-slow relative border border-white/10 rounded-2xl bg-white/5 backdrop-blur-xl p-6 shadow-2xl space-y-6">
                   
                   {/* Window Header */}
                   <div className="flex items-center justify-between pb-4 border-b border-white/10">
@@ -263,22 +266,22 @@ export default function Home() {
 
                   {/* Tech Stack Cards Grid */}
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 transition-colors">
+                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 hover:-translate-y-1 transition-all duration-300">
                       <Code2 className="w-6 h-6 text-primary-green mb-2" />
                       <div className="text-white font-bold text-sm">Custom Web & SaaS</div>
                       <div className="text-xs text-gray-400 mt-0.5">Next.js & Node Platforms</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 transition-colors">
+                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 hover:-translate-y-1 transition-all duration-300">
                       <Smartphone className="w-6 h-6 text-primary-green mb-2" />
                       <div className="text-white font-bold text-sm">Mobile Apps</div>
                       <div className="text-xs text-gray-400 mt-0.5">iOS & Android Solutions</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 transition-colors">
+                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 hover:-translate-y-1 transition-all duration-300">
                       <Layers className="w-6 h-6 text-primary-green mb-2" />
                       <div className="text-white font-bold text-sm">Textile & Retail ERP</div>
                       <div className="text-xs text-gray-400 mt-0.5">End-to-End Automation</div>
                     </div>
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 transition-colors">
+                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 hover:-translate-y-1 transition-all duration-300">
                       <Shield className="w-6 h-6 text-primary-green mb-2" />
                       <div className="text-white font-bold text-sm">Cloud & Security</div>
                       <div className="text-xs text-gray-400 mt-0.5">99.9% Uptime SLA</div>
@@ -346,65 +349,125 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. WHY CHOOSE US (CHOOSE SECTION) */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      {/* 2. OUR PROCESS (WORKING PROCESS ZIGZAG FLOWCHART SECTION) */}
+      <section className="py-20 lg:py-28 bg-white relative overflow-hidden border-t border-slate-100 min-h-[900px] flex items-center">
+        <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          {/* Left Vertical Rotated Title Banner — Centered Vertically */}
+          <div className="hidden xl:flex absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-20 items-center justify-center">
+            <h2 className="text-4xl sm:text-5xl lg:text-5xl font-black uppercase tracking-wider [writing-mode:vertical-rl] rotate-180 select-none">
+              <span className="text-[#0F2D5C]">OUR </span>
+              <span className="text-primary-green">PROCESS</span>
+            </h2>
+          </div>
+
+          {/* Mobile/Tablet Top Heading */}
+          <div className="xl:hidden text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#DCFCE7] text-primary-green-dark font-bold text-xs uppercase tracking-wider mb-3">
+              OUR PROCESS
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-[#0F2D5C] tracking-tight">
+              Seamless 5-Step Development Flow
+            </h2>
+          </div>
+
+          {/* Zigzag Snake Flowchart Grid */}
+          <div className="xl:ml-36 max-w-[1100px] mx-auto space-y-12 lg:space-y-16 relative">
             
-            {/* Left Column (Heading, Paragraph & Metrics) */}
-            <div className="lg:col-span-5 space-y-6 text-left">
-              <FadeIn direction="up">
-                <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#DCFCE7] text-primary-green-dark font-bold text-xs uppercase tracking-wider">
-                  WHY CHOOSE US
-                </span>
-              </FadeIn>
+            {steps.map((item, idx) => {
+              const isEven = idx % 2 === 0;
 
-              <FadeIn direction="up" delay={0.1}>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F2D5C] tracking-tight leading-[1.15]">
-                  Helping Your Business Grow with{" "}
-                  <span className="text-primary-green">Smart Technology</span>
-                </h2>
-                {/* Helping Your Business Grow with Technology. */}
-              </FadeIn>
+              return (
+                <div key={idx} className="relative">
 
-              <FadeIn direction="up" delay={0.2}>
-                <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
-                  {/* We don&apos;t simply build websites &amp; Apps. We build digital solutions that fuel your growth. By combining technical expertise with strategic business insight, our team delivers results-oriented platforms designed to automate, perform, and drive success. */}
-                  We don't just build websites and apps. We create digital solutions that help your business grow. Our software is simple to use, built for your needs, and designed to save time, improve efficiency, and support your success.
-                </p>
-              </FadeIn>
-            </div>
+                  {/* Step Card — scroll-triggered, slides in from alternating sides */}
+                  <FadeIn
+                    direction={isEven ? "right" : "left"}
+                    delay={0.1}
+                  >
+                    <div className={`flex flex-col sm:flex-row items-start gap-6 max-w-[540px] ${isEven ? 'mr-auto' : 'ml-auto'}`}>
 
-            {/* Right Column (2x2 Cards Grid) */}
-            <div className="lg:col-span-7">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {chooseCards.map((card, idx) => (
-                  <FadeIn key={idx} direction="up" delay={idx * 0.1}>
-                    <div className="bg-[#F8FAFC] border border-slate-100 hover:border-primary-green/30 p-7 sm:p-8 rounded-3xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group flex flex-col h-full text-left">
-                      <div className="flex items-center gap-3.5 mb-4">
-                        <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center shrink-0 group-hover:bg-primary-green/10 transition-colors">
-                          {card.icon}
+                      {/* Round Soft-Green Icon Circle */}
+                      <div className="relative shrink-0">
+                        <div className="w-24 h-24 rounded-full bg-[#EBF7EE] border border-primary-green/20 flex items-center justify-center shadow-xs">
+                          {item.icon}
                         </div>
-                        <h3 className="text-xl font-bold text-[#0F2D5C]">
-                          {card.title}
-                        </h3>
                       </div>
-                      <p className="text-slate-500 text-sm leading-relaxed font-normal">
-                        {card.desc}
-                      </p>
+
+                      {/* Step Content Block */}
+                      <div className="space-y-2 text-left">
+                        <div className="flex items-center gap-3">
+                          <span className="w-8 h-8 rounded-full bg-[#EBF7EE] border border-primary-green/40 text-primary-green font-extrabold text-sm flex items-center justify-center shrink-0">
+                            {item.num}
+                          </span>
+                          <h3 className="text-2xl font-extrabold text-[#0F2D5C]">
+                            {item.title}
+                          </h3>
+                        </div>
+                        <p className="text-slate-600 text-sm leading-relaxed font-normal">
+                          {item.desc}
+                        </p>
+                      </div>
+
                     </div>
                   </FadeIn>
-                ))}
-              </div>
-            </div>
+
+                  {/* Arrow — draws itself after step appears */}
+                  {idx < steps.length - 1 && (
+                    <div
+                      className="hidden xl:block absolute z-0 pointer-events-none"
+                      style={{
+                        top: isEven ? "85px" : "45px",
+                        left: isEven ? "530px" : "auto",
+                        right: isEven ? "auto" : "580px",
+                        width: "380px",
+                        height: "160px",
+                      }}
+                    >
+                      <svg className="w-full h-full" viewBox="0 0 210 160" fill="none">
+                        <defs>
+                          <marker id={`arrowhead-green-${idx}`} markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                            <polygon points="0 0, 8 4, 0 8" fill="#16A34A" />
+                          </marker>
+                          <marker id={`dot-green-${idx}`} markerWidth="6" markerHeight="6" refX="3" refY="3">
+                            <circle cx="3" cy="3" r="3" fill="#16A34A" />
+                          </marker>
+                        </defs>
+
+                        <motion.path
+                          d={
+                            isEven
+                              ? "M 10 10 H 270 A 20 20 0 0 1 280 30 V 100"
+                              : "M 280 10 H 20 A 20 20 0 0 0 5 30 V 100"
+                          }
+                          stroke="#16A34A"
+                          strokeWidth="2"
+                          strokeDasharray="6 6"
+                          fill="none"
+                          markerStart={`url(#dot-green-${idx})`}
+                          markerEnd={`url(#arrowhead-green-${idx})`}
+                          initial={{ strokeDashoffset: 360, opacity: 0 }}
+                          whileInView={{ strokeDashoffset: 0, opacity: 1 }}
+                          viewport={{ once: true, margin: "-60px" }}
+                          transition={{ duration: 0.7, ease: "easeInOut", delay: 0.2 }}
+                        />
+                      </svg>
+                    </div>
+                  )}
+
+                </div>
+              );
+            })}
 
           </div>
+
         </div>
       </section>
 
+      
       {/* 3. INFINITE MARQUEE STRIP — High-Tech Emerald Theme */}
       <div 
-        className="relative border-y border-primary-green/30 py-9 overflow-hidden select-none flex whitespace-nowrap bg-cover bg-center bg-no-repeat shadow-[0_0_30px_rgba(22,163,74,0.1)]"
+        className="marquee-container relative border-y border-primary-green/30 py-9 overflow-hidden select-none flex whitespace-nowrap bg-cover bg-center bg-no-repeat shadow-[0_0_30px_rgba(22,163,74,0.1)]"
         style={{ backgroundImage: "url('/images/heroBG.png')" }}
       >
         {/* Dark Emerald Glow Overlay */}
@@ -444,121 +507,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* 4. OUR PROCESS (WORKING PROCESS ZIGZAG FLOWCHART SECTION) */}
-      <section className="py-20 lg:py-28 bg-white relative overflow-hidden border-t border-slate-100 min-h-[900px] flex items-center">
-        <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          {/* Left Vertical Rotated Title Banner — Centered Vertically */}
-          <div className="hidden xl:flex absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-20 items-center justify-center">
-            <h2 className="text-4xl sm:text-5xl lg:text-5xl font-black uppercase tracking-wider [writing-mode:vertical-rl] rotate-180 select-none">
-              <span className="text-[#0F2D5C]">OUR </span>
-              <span className="text-primary-green">PROCESS</span>
-            </h2>
-          </div>
-
-          {/* Mobile/Tablet Top Heading */}
-          <div className="xl:hidden text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#DCFCE7] text-primary-green-dark font-bold text-xs uppercase tracking-wider mb-3">
-              OUR PROCESS
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-[#0F2D5C] tracking-tight">
-              Seamless 5-Step Development Flow
-            </h2>
-          </div>
-
-          {/* Zigzag Snake Flowchart Grid */}
-          <div className="xl:ml-36 max-w-[1100px] mx-auto space-y-12 lg:space-y-16 relative">
-            
-            {steps.map((item, idx) => {
-              const isEven = idx % 2 === 0; // even (0, 2, 4): Left side, odd (1, 3): Right side
-              
-              return (
-                <div key={idx} className="relative">
-                  
-                  {/* Step Card Container */}
-                  <div className={`flex flex-col sm:flex-row items-start gap-6 max-w-[540px] ${isEven ? 'mr-auto' : 'ml-auto'}`}>
-                    
-                    {/* Round Soft-Green Icon Circle */}
-                    <div className="relative shrink-0">
-                      <div className="w-24 h-24 rounded-full bg-[#EBF7EE] border border-primary-green/20 flex items-center justify-center shadow-xs">
-                        {item.icon}
-                      </div>
-                    </div>
-
-                    {/* Step Content Block */}
-                    <div className="space-y-2 text-left">
-                      <div className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-full bg-[#EBF7EE] border border-primary-green/40 text-primary-green font-extrabold text-sm flex items-center justify-center shrink-0">
-                          {item.num}
-                        </span>
-                        <h3 className="text-2xl font-extrabold text-[#0F2D5C]">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <p className="text-slate-600 text-sm leading-relaxed font-normal">
-                        {item.desc}
-                      </p>
-                    </div>
-
-                  </div>
-
-                  {/* Green Dashed L-Curved Connecting Line with Arrow */}
-                  {idx < steps.length - 1 && (
-                    <div className="hidden lg:block absolute z-0 pointer-events-none"
-                      style={{
-                        top: isEven ? "85px" : "45px",
-                        left: isEven ? "530px" : "auto",
-                        right: isEven ? "auto" : "580px",
-                        width: "380px",
-                        height: "160px"
-                      }}
-                    >
-                      <svg className="w-full h-full" viewBox="0 0 210 160" fill="none">
-                        <defs>
-                          <marker id={`arrowhead-green-${idx}`} markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
-                            <polygon points="0 0, 8 4, 0 8" fill="#16A34A" />
-                          </marker>
-                          <marker id={`dot-green-${idx}`} markerWidth="6" markerHeight="6" refX="3" refY="3">
-                            <circle cx="3" cy="3" r="3" fill="#16A34A" />
-                          </marker>
-                        </defs>
-
-                        {isEven ? (
-                          // Left to Right Curve (Bottom-Right of Text -> Top of Next Icon)
-                          <path
-                            d="M 10 10 H 270 A 20 20 0 0 1 280 30 V 100"
-                            stroke="#16A34A"
-                            strokeWidth="2"
-                            strokeDasharray="6 6"
-                            fill="none"
-                            markerStart={`url(#dot-green-${idx})`}
-                            markerEnd={`url(#arrowhead-green-${idx})`}
-                          />
-                        ) : (
-                          // Right to Left Curve (Bottom-Left of Text -> Top of Next Icon)
-                          <path
-                            d="M 280 10 H 20 A 20 20 0 0 0 5 30 V 100"
-                            stroke="#16A34A"
-                            strokeWidth="2"
-                            strokeDasharray="6 6"
-                            fill="none"
-                            markerStart={`url(#dot-green-${idx})`}
-                            markerEnd={`url(#arrowhead-green-${idx})`}
-                          />
-                        )}
-                      </svg>
-                    </div>
-                  )}
-
-                </div>
-              );
-            })}
-
-          </div>
-
-        </div>
-      </section>
-
       {/* 5. SERVICES (WHAT WE DO — FULL WIDTH WARM PARCHMENT PAPER SECTION) */}
       <section 
         className="pt-4 pb-6 lg:pt-8 lg:pb-10 w-full relative overflow-hidden bg-cover bg-center bg-no-repeat border-y border-slate-200/60 isolate"
@@ -585,73 +533,76 @@ export default function Home() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 items-start">
             {/* Left: Heading & Call */}
-            <div className="text-left lg:col-span-1 lg:sticky lg:top-24">
-              <span className="inline-flex items-center gap-2 text-brand-primary font-bold uppercase tracking-[2px] text-xs mb-3">
-                Our Solutions
-              </span>
-              <h2 className="text-3xl md:text-5xl font-black text-brand-secondary tracking-tighter leading-tight">
-                Find answers to common questions
-              </h2>
-              
-              <div className="mt-8 pt-6 border-t border-border-light flex flex-wrap items-center gap-6">
-                <a 
-                  href="tel:+918838213390" 
-                  className="inline-flex items-center gap-3 text-brand-secondary font-black text-xl hover:text-brand-primary transition-colors"
-                >
-                  <span className="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary">
-                    <Phone className="w-5 h-5" />
-                  </span>
-                  <span>+91 8838213390</span>
-                </a>
+            <FadeIn direction="left" className="lg:col-span-1 lg:sticky lg:top-24">
+              <div className="text-left">
+                <span className="inline-flex items-center gap-2 text-brand-primary font-bold uppercase tracking-[2px] text-xs mb-3">
+                  Our Solutions
+                </span>
+                <h2 className="text-3xl md:text-5xl font-black text-brand-secondary tracking-tighter leading-tight">
+                  Find answers to common questions
+                </h2>
+                
+                <div className="mt-8 pt-6 border-t border-border-light flex flex-wrap items-center gap-6">
+                  <a 
+                    href="tel:+918838213390" 
+                    className="inline-flex items-center gap-3 text-brand-secondary font-black text-xl hover:text-brand-primary transition-colors"
+                  >
+                    <span className="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+                      <Phone className="w-5 h-5" />
+                    </span>
+                    <span>+91 8838213390</span>
+                  </a>
 
-                <a 
-                  href="https://wa.me/918838213390" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1da851] text-white px-4 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all duration-300"
-                >
-                  Chat on WhatsApp
-                </a>
+                  <a 
+                    href="https://wa.me/918838213390" 
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1da851] text-white px-4 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all duration-300"
+                  >
+                    Chat on WhatsApp
+                  </a>
+                </div>
               </div>
-            </div>
+            </FadeIn>
 
             {/* Right: Custom Accordion */}
             <div className="lg:col-span-2 space-y-4">
               {faqs.map((faq, index) => {
                 const isOpen = openFaq === index;
                 return (
-                  <div 
-                    key={index} 
-                    className={`bg-white rounded-[20px] border border-border-light transition-all duration-300 ${
-                      isOpen ? "shadow-lg border-brand-primary" : "hover:border-brand-primary/50"
-                    }`}
-                  >
-                    <button
-                      onClick={() => setOpenFaq(isOpen ? null : index)}
-                      className="flex items-center justify-between w-full p-6 text-left font-bold text-brand-secondary text-lg cursor-pointer"
+                  <FadeIn key={index} direction="up" delay={index * 0.08}>
+                    <div 
+                      className={`bg-white rounded-[20px] border border-border-light transition-all duration-300 ${
+                        isOpen ? "shadow-lg border-brand-primary" : "hover:border-brand-primary/50"
+                      }`}
                     >
-                      <span className="pr-4">{faq.q}</span>
-                      <ChevronDown className={`w-5 h-5 text-brand-primary transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`} />
-                    </button>
+                      <button
+                        onClick={() => setOpenFaq(isOpen ? null : index)}
+                        className="flex items-center justify-between w-full p-6 text-left font-bold text-brand-secondary text-lg cursor-pointer"
+                      >
+                        <span className="pr-4">{faq.q}</span>
+                        <ChevronDown className={`w-5 h-5 text-brand-primary transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`} />
+                      </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.25 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="p-6 pt-0 text-text-secondary text-[15px] leading-relaxed font-medium">
-                            {faq.a}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.25 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="p-6 pt-0 text-text-secondary text-[15px] leading-relaxed font-medium">
+                              {faq.a}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </FadeIn>
                 );
               })}
             </div>
@@ -665,8 +616,8 @@ export default function Home() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-35 pointer-events-none"></div>
 
         {/* Ambient Glowing Orbs */}
-        <div className="absolute -top-24 -left-24 w-80 h-80 bg-primary-green/20 blur-[100px] rounded-full pointer-events-none"></div>
-        <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-emerald-500/15 blur-[100px] rounded-full pointer-events-none"></div>
+        <div className="hero-orb-1 absolute -top-24 -left-24 w-80 h-80 bg-primary-green/20 blur-[100px] rounded-full pointer-events-none"></div>
+        <div className="hero-orb-2 absolute -bottom-24 -right-24 w-80 h-80 bg-emerald-500/15 blur-[100px] rounded-full pointer-events-none"></div>
         
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 space-y-6">
           <FadeIn direction="up">
