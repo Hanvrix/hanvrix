@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { 
   Cpu, Code2, Layers, Users, Globe, Smartphone, ShoppingCart, 
   Zap, Search, Target, Megaphone, BarChart3, Share2, Server, 
@@ -52,21 +53,28 @@ export default function ServicesSlider() {
         {servicesGridData.map((item, idx) => {
           const IconComp = item.icon;
           return (
-            <Link
+            <motion.div
               key={idx}
-              href={item.href}
-              className="group flex items-center gap-4.5 transition-transform duration-300 hover:translate-x-1.5 select-none"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
             >
-              {/* Outside Navy Blue Box with Inside Brand Green Icon */}
-              <div className="w-14 h-14 rounded-2xl bg-[#0F2D5C]/10 border border-[#0F2D5C]/30 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-110 group-hover:bg-[#0F2D5C] group-hover:border-[#0F2D5C] transition-all duration-300">
-                <IconComp className="w-7 h-7 stroke-[1.8] text-primary-green group-hover:text-white transition-colors duration-300" />
-              </div>
+              <Link
+                href={item.href}
+                className="group flex items-center gap-4.5 transition-transform duration-300 hover:translate-x-1.5 select-none"
+              >
+                {/* Outside Navy Blue Box with Inside Brand Green Icon */}
+                <div className="w-14 h-14 rounded-2xl bg-[#0F2D5C]/10 border border-[#0F2D5C]/30 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-110 group-hover:bg-[#0F2D5C] group-hover:border-[#0F2D5C] transition-all duration-300">
+                  <IconComp className="w-7 h-7 stroke-[1.8] text-primary-green group-hover:text-white transition-colors duration-300" />
+                </div>
 
-              {/* Service Title */}
-              <h3 className="text-base sm:text-lg font-extrabold text-[#1E293B] group-hover:text-primary-green transition-colors leading-snug">
-                {item.title}
-              </h3>
-            </Link>
+                {/* Service Title */}
+                <h3 className="text-base sm:text-lg font-extrabold text-[#1E293B] group-hover:text-primary-green transition-colors leading-snug">
+                  {item.title}
+                </h3>
+              </Link>
+            </motion.div>
           );
         })}
       </div>

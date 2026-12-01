@@ -1,6 +1,7 @@
 "use client";
 
 import { Phone } from "lucide-react";
+import { motion } from "framer-motion";
 
 const WhatsAppIcon = () => (
   <svg 
@@ -14,7 +15,12 @@ const WhatsAppIcon = () => (
 
 export default function FloatingActions() {
   return (
-    <div className="fixed left-6 bottom-6 z-[999] flex flex-col gap-6 select-none">
+    <motion.div
+      initial={{ opacity: 0, x: -30 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.5, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed left-3 bottom-4 sm:left-6 sm:bottom-6 z-[999] flex flex-col gap-3 sm:gap-5 select-none"
+    >
       {/* Phone Call Button */}
       <a
         href="tel:+918838213390"
@@ -34,6 +40,6 @@ export default function FloatingActions() {
       >
         <WhatsAppIcon />
       </a>
-    </div>
+    </motion.div>
   );
 }
