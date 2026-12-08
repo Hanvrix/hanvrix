@@ -8,6 +8,7 @@ import ScrollToTop from "@/components/ui/ScrollToTop";
 import GetQuoteBadge from "@/components/ui/GetQuoteBadge";
 import FloatingActions from "@/components/ui/FloatingActions";
 import PageLoader from "@/components/ui/PageLoader";
+import SmoothScroll from "@/components/ui/SmoothScroll";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -64,9 +65,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-brand-secondary overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-brand-secondary overflow-x-clip`}
       >
         <Script id="schema-website" type="application/ld+json">
           {`
@@ -119,6 +120,7 @@ export default function RootLayout({
             }
           `}
         </Script>
+        <SmoothScroll />
         <PageLoader />
         <StickyNav />
         <main className="min-h-[100dvh]">
