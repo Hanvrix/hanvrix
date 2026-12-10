@@ -17,9 +17,29 @@ export const SocialLinks = ({ className = "" }: { className?: string }) => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={social.name}
-          className="w-10 h-10 text-white rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-primary hover:text-bg-dark hover:border-brand-primary transition-all duration-300"
+          className="group relative w-10 h-10 text-white rounded-lg bg-white/5 border-[1.5px] border-primary-green flex items-center justify-center hover:bg-[#0F2D5C]/35 hover:text-white transition-colors duration-300"
         >
-          {social.icon}
+          {/* Clockwise Navy Blue Border Draw on Hover */}
+          <svg
+            viewBox="0 0 40 40"
+            fill="none"
+            aria-hidden="true"
+            className="absolute -inset-[1.5px] w-[calc(100%+3px)] h-[calc(100%+3px)] pointer-events-none"
+          >
+            <rect
+              x="1.5"
+              y="1.5"
+              width="37"
+              height="37"
+              rx="7.5"
+              stroke="#0F2D5C"
+              strokeWidth="2.2"
+              strokeDasharray="142"
+              className="[stroke-dashoffset:142] group-hover:[stroke-dashoffset:0] transition-[stroke-dashoffset] duration-500 ease-in-out"
+            />
+          </svg>
+
+          <span className="relative z-10">{social.icon}</span>
         </a>
       ))}
     </div>
