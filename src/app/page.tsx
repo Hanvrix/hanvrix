@@ -6,7 +6,7 @@ import {
   CheckCircle2, Code2, Layers, Zap, Shield, Smartphone, 
   ArrowRight, ArrowDown, Cpu, ChevronDown, Phone,
   Shirt, Database, Box, FileText, Sparkles, ShoppingCart, Users, Megaphone, Target,
-  Coffee, ClipboardCheck, SearchCheck, Rocket
+  Coffee, ClipboardCheck, SearchCheck, Rocket, Globe, TrendingUp, Cloud
 } from "lucide-react";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
@@ -160,153 +160,183 @@ export default function Home() {
         <HeroNav />
 
         {/* ─── HERO CONTENT ─── */}
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 pt-4 pb-6 md:pb-8 relative z-10 text-left">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            {/* Left Column (Main Copy & Actions) */}
-            <div className="lg:col-span-7 space-y-8">
-              {/* Top Badge & Ticker Dots */}
-              <FadeIn direction="up">
-                <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-                  <span className="w-2.5 h-2.5 rounded-full bg-primary-green animate-pulse"></span>
-                  <span className="text-gray-200 uppercase tracking-widest text-[12px] font-semibold">Every Day Is Yours</span>
-                  <div className="hidden sm:flex items-center gap-1.5 ml-2 border-l border-white/10 pl-3">
-                    {headlines.map((_, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => setCurrentHeadline(idx)}
-                        className={`h-1.5 rounded-full transition-all duration-500 ${
-                          currentHeadline === idx ? "w-5 bg-primary-green" : "w-1.5 bg-white/20 hover:bg-white/40"
-                        }`}
-                        aria-label={`Slide ${idx + 1}`}
-                      />
-                    ))}
-                  </div>
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 pt-6 sm:pt-10 pb-6 md:pb-8 relative z-10 text-center">
+          {/* Floating Air Pills around Centered Hero (Desktop) */}
+          <div className="hidden lg:block pointer-events-none select-none">
+            {[
+              {
+                label: "Digital Marketing",
+                icon: <TrendingUp className="w-3.5 h-3.5 text-[#22C55E]" />,
+                pos: "left-[2%] xl:left-[5%] top-[14%]",
+                dy: [-8, 8, -8],
+                dx: [-4, 4, -4],
+                duration: 5.5,
+              },
+              {
+                label: "Web Development",
+                icon: <Globe className="w-3.5 h-3.5 text-[#22C55E]" />,
+                pos: "right-[3%] xl:right-[6%] top-[18%]",
+                dy: [8, -8, 8],
+                dx: [4, -4, 4],
+                duration: 6,
+              },
+              {
+                label: "Mobile App",
+                icon: <Smartphone className="w-3.5 h-3.5 text-[#22C55E]" />,
+                pos: "left-[1%] xl:left-[3%] top-[48%]",
+                dy: [-10, 6, -10],
+                dx: [5, -3, 5],
+                duration: 6.5,
+              },
+              {
+                label: "Growth",
+                icon: <Rocket className="w-3.5 h-3.5 text-[#22C55E]" />,
+                pos: "right-[2%] xl:right-[5%] top-[54%]",
+                dy: [-7, 9, -7],
+                dx: [-5, 3, -5],
+                duration: 5.8,
+              },
+              {
+                label: "Proper Solution",
+                icon: <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" />,
+                pos: "left-[4%] xl:left-[8%] bottom-[14%]",
+                dy: [7, -7, 7],
+                dx: [-3, 5, -3],
+                duration: 6.2,
+              },
+            ].map((pill) => (
+              <motion.div
+                key={pill.label}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{
+                  opacity: 0.92,
+                  scale: 1,
+                  y: pill.dy,
+                  x: pill.dx,
+                }}
+                transition={{
+                  opacity: { duration: 0.6 },
+                  scale: { duration: 0.6 },
+                  y: { duration: pill.duration, repeat: Infinity, ease: "easeInOut" },
+                  x: { duration: pill.duration * 1.2, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className={`absolute ${pill.pos} z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] border border-[#22C55E]/30 backdrop-blur-md shadow-[0_8px_28px_rgba(22,163,74,0.14)]`}
+              >
+                <span className="p-1 rounded-full bg-[#16A34A]/20">{pill.icon}</span>
+                <span className="text-xs font-bold text-gray-100 tracking-wide whitespace-nowrap">
+                  {pill.label}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="max-w-4xl mx-auto flex flex-col items-center space-y-6 relative z-10">
+            {/* Top Badge & Ticker Dots */}
+            <FadeIn direction="up">
+              <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#0F2419]/80 border border-primary-green/30 backdrop-blur-md">
+                <Zap className="w-3.5 h-3.5 text-primary-green fill-primary-green animate-pulse" />
+                <span className="text-gray-200 uppercase tracking-widest text-[12px] font-semibold">Every Day Is Yours</span>
+                <div className="hidden sm:flex items-center gap-1.5 ml-2 border-l border-white/10 pl-3">
+                  {headlines.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setCurrentHeadline(idx)}
+                      className={`h-1.5 rounded-full transition-all duration-500 ${
+                        currentHeadline === idx ? "w-5 bg-primary-green" : "w-1.5 bg-white/20 hover:bg-white/40"
+                      }`}
+                      aria-label={`Slide ${idx + 1}`}
+                    />
+                  ))}
                 </div>
-              </FadeIn>
+              </div>
+            </FadeIn>
 
-              {/* Rotating Main Headline with Handwriting Font Format (Responsive Height - No Clipping) */}
-              <FadeIn direction="up" delay={0.1}>
-                <div className="min-h-[150px] sm:min-h-[210px] lg:h-[260px] xl:h-[280px] flex items-center overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.h1
-                      key={currentHeadline}
-                      initial={{ opacity: 0, y: 15, filter: "blur(4px)" }}
-                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                      exit={{ opacity: 0, y: -15, filter: "blur(4px)" }}
-                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="text-[30px] sm:text-5xl lg:text-6xl xl:text-[68px] font-black text-white tracking-tight leading-[1.12]"
-                    >
-                      {headlines[currentHeadline].line1}{" "}
-                      <br />
-                      <span className="text-primary-green font-handwriting text-[40px] sm:text-6xl lg:text-7xl xl:text-[84px] font-normal block sm:inline leading-none">
-                        {headlines[currentHeadline].highlight}
-                      </span>
-                    </motion.h1>
-                  </AnimatePresence>
-                </div>
-              </FadeIn>
-
-              {/* Subtitle Paragraph */}
-              <FadeIn direction="up" delay={0.2}>
-                <p className="text-gray-300 text-lg sm:text-xl max-w-2xl leading-relaxed font-normal">
-                  Hanvrix builds enterprise-grade software applications, scalable web & mobile platforms, and customized ERP systems for forward-thinking businesses.
-                </p>
-              </FadeIn>
-
-              {/* CTA Buttons */}
-              <FadeIn direction="up" delay={0.3}>
-                <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <Link href="/contact">
-                    <Button variant="primary" showArrow={true} className="px-8 py-4 text-base font-bold rounded-xl shadow-lg shadow-primary-green/20">
-                      Book Free Consultation
-                    </Button>
-                  </Link>
-                  <Link href="/services" className="group flex items-center space-x-3 px-7 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-base transition-all backdrop-blur-sm">
-                    <span>Our Services</span>
-                    <ArrowRight className="w-4 h-4 text-primary-green group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </FadeIn>
-            </div>
-
-            {/* Right Column (Modern Interactive Software Showcase Deck) */}
-            <div className="lg:col-span-5 relative">
-              <FadeIn direction="left" delay={0.3}>
-                <div className="animate-float-slow relative border border-white/10 rounded-2xl bg-white/5 backdrop-blur-xl p-6 shadow-2xl space-y-6">
-                  
-                  {/* Window Header */}
-                  <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                    <div className="flex items-center space-x-2">
-                      <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
-                      <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                      <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
-                    </div>
-                    <div className="text-[11px] font-mono text-gray-400 bg-black/30 px-3 py-1 rounded-md border border-white/5">
-                      hanvrix.app/system-status
-                    </div>
-                  </div>
-
-                  {/* Active Architecture Status */}
-                  <div className="p-4 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <div className="p-2.5 bg-primary-green/20 rounded-lg text-primary-green">
-                        <Cpu className="w-6 h-6" />
-                      </div>
-                      <div>
-                        <div className="text-white font-bold text-sm">Enterprise Microservices</div>
-                        <div className="text-xs text-gray-400">High-Availability Cloud Architecture</div>
-                      </div>
-                    </div>
-                    <span className="flex h-3 w-3 relative">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-green opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-3 w-3 bg-primary-green"></span>
+            {/* Rotating Main Headline */}
+            <FadeIn direction="up" delay={0.1} className="w-full">
+              <div className="min-h-[120px] sm:min-h-[160px] lg:min-h-[190px] flex items-center justify-center overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.h1
+                    key={currentHeadline}
+                    initial={{ opacity: 0, y: 15, filter: "blur(4px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: -15, filter: "blur(4px)" }}
+                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    className="text-[32px] sm:text-5xl lg:text-[54px] xl:text-[62px] font-black text-white tracking-tight leading-[1.08] text-center"
+                  >
+                    {headlines[currentHeadline].line1}{" "}
+                    <br />
+                    <span className="relative inline-block text-[#22C55E] font-handwriting text-[34px] sm:text-5xl lg:text-[56px] xl:text-[64px] font-normal leading-none pb-2">
+                      {headlines[currentHeadline].highlight}
+                      <svg
+                        viewBox="0 0 220 16"
+                        fill="none"
+                        aria-hidden="true"
+                        className="w-full h-3 sm:h-3.5 mt-0.5 block"
+                        preserveAspectRatio="none"
+                      >
+                        <path
+                          d="M 4 12 Q 110 1 216 11 Q 110 6 4 12 Z"
+                          fill="#22C55E"
+                        />
+                      </svg>
                     </span>
-                  </div>
+                  </motion.h1>
+                </AnimatePresence>
+              </div>
+            </FadeIn>
 
-                  {/* Tech Stack Cards Grid */}
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 hover:-translate-y-1 transition-all duration-300">
-                      <Code2 className="w-6 h-6 text-primary-green mb-2" />
-                      <div className="text-white font-bold text-sm">Custom Web & SaaS</div>
-                      <div className="text-xs text-gray-400 mt-0.5">Next.js & Node Platforms</div>
-                    </div>
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 hover:-translate-y-1 transition-all duration-300">
-                      <Smartphone className="w-6 h-6 text-primary-green mb-2" />
-                      <div className="text-white font-bold text-sm">Mobile Apps</div>
-                      <div className="text-xs text-gray-400 mt-0.5">iOS & Android Solutions</div>
-                    </div>
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 hover:-translate-y-1 transition-all duration-300">
-                      <Layers className="w-6 h-6 text-primary-green mb-2" />
-                      <div className="text-white font-bold text-sm">Textile & Retail ERP</div>
-                      <div className="text-xs text-gray-400 mt-0.5">End-to-End Automation</div>
-                    </div>
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-primary-green/50 hover:-translate-y-1 transition-all duration-300">
-                      <Shield className="w-6 h-6 text-primary-green mb-2" />
-                      <div className="text-white font-bold text-sm">Cloud & Security</div>
-                      <div className="text-xs text-gray-400 mt-0.5">99.9% Uptime SLA</div>
-                    </div>
-                  </div>
+            {/* Subtitle Paragraph */}
+            <FadeIn direction="up" delay={0.2}>
+              <p className="text-gray-300 text-sm sm:text-base lg:text-[17px] max-w-[780px] mx-auto leading-relaxed font-normal text-center">
+                Hanvrix helps businesses grow with custom software, websites, mobile apps, ERP solutions, and digital marketing services designed to make everyday business easier.
+              </p>
+            </FadeIn>
 
-                  {/* Footer Social / Trust Info */}
-                  <div className="pt-2 flex items-center justify-between text-xs text-gray-400">
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle2 className="w-4 h-4 text-primary-green" />
-                      <span>ISO Standard Code Quality</span>
-                    </div>
-                    <div className="text-primary-green font-semibold">Ready to Scale</div>
-                  </div>
+            {/* 4 Core Services Strip */}
+            <FadeIn direction="up" delay={0.3} className="w-full">
+              <div className="pt-2 mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 sm:divide-x sm:divide-white/10 max-w-3xl">
+                {[
+                  { label: "Web Development", icon: <Globe className="w-4 h-4 text-primary-green shrink-0" /> },
+                  { label: "Custom Software", icon: <Code2 className="w-4 h-4 text-primary-green shrink-0" /> },
+                  { label: "Digital Marketing", icon: <TrendingUp className="w-4 h-4 text-primary-green shrink-0" /> },
+                  { label: "ERP & SaaS Solutions", icon: <Cloud className="w-4 h-4 text-primary-green shrink-0" /> },
+                ].map((svc, idx) => (
+                  <Link
+                    key={idx}
+                    href="/services"
+                    className="flex items-center justify-center gap-2.5 group px-2 sm:px-3"
+                  >
+                    <span className="p-2 rounded-full bg-primary-green/10 border border-primary-green/25 group-hover:bg-primary-green/20 transition-colors shrink-0">
+                      {svc.icon}
+                    </span>
+                    <span className="text-xs font-semibold text-gray-200 group-hover:text-white leading-snug transition-colors text-left">
+                      {svc.label}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </FadeIn>
 
-                </div>
-              </FadeIn>
-            </div>
-
+            {/* CTA Buttons */}
+            <FadeIn direction="up" delay={0.4}>
+              <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+                <Link href="/contact">
+                  <Button variant="primary" showArrow={true} className="px-7 py-3.5 text-sm sm:text-base font-bold rounded-full shadow-[0_8px_25px_rgba(22,163,74,0.35)]">
+                    Book Free Consultation
+                  </Button>
+                </Link>
+                <Link href="/services" className="group flex items-center space-x-2.5 px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/25 text-white font-bold text-sm sm:text-base transition-all backdrop-blur-sm">
+                  <span>Our Services</span>
+                  <ArrowRight className="w-4 h-4 text-primary-green group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </FadeIn>
           </div>
 
           {/* Bottom Content: Row 1 Social Links, Row 2 Scroll to Explore */}
-          <div className="mt-10 pt-4 space-y-6">
+          <div className="mt-8 pt-4 space-y-6">
             {/* Row 1: Social Links */}
-            <FadeIn direction="up" delay={0.5} className="flex items-center justify-start">
+            <FadeIn direction="up" delay={0.5} className="flex items-center justify-center">
               <SocialLinks />
             </FadeIn>
 
