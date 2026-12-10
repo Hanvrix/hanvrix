@@ -347,8 +347,8 @@ export function MobileDrawer({
               })}
             </div>
 
-            {/* Company Description */}
-            <p className="text-slate-900 text-base sm:text-[17px] leading-relaxed font-medium text-left mb-7">
+            {/* Company Description (Desktop only) */}
+            <p className="hidden lg:block text-slate-900 text-base sm:text-[17px] leading-relaxed font-medium text-left mb-7">
               <span className="text-[#0F2D5C] font-bold">Hanvrix</span> is a technology and digital solutions company helping startups,
               small businesses, and growing companies improve their business with websites,
               software, ERP solutions, and digital marketing. We help businesses{" "}
