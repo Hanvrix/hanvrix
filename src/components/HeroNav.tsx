@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu, X, ChevronDown,
   Box, Code2, Sparkles, Monitor, Smartphone, Headset, ShoppingCart, Shirt, Users,
-  Facebook, Twitter, Linkedin, Instagram, Mail, Phone
+  Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin, Clock
 } from "lucide-react";
 import Image from "next/image";
 import Button from "./ui/Button";
@@ -26,8 +26,9 @@ export const navLinks = [
   { name: "About us", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Products", href: "/products" },
-  { name: "Blog", href: "#" },
-  { name: "Careers", href: "/careers" },
+  // { name: "Blog", href: "#" },
+  // { name: "Careers", href: "/careers" },
+  { name: "Contact Us", href: "/contact" },
 ];
 
 /* ─── helper to build item path ─── */
@@ -68,19 +69,25 @@ export function NavDropdowns({
           >
             <Link
               href="/products"
-              className={`flex items-center gap-1 font-semibold text-[13px] tracking-wide px-4 py-1.5 rounded-full border transition-all duration-300 ${
+              className={`relative overflow-hidden group/pill flex items-center gap-1 font-semibold text-[13px] tracking-wide px-4 py-1.5 rounded-full border transition-colors duration-300 ${
                 dark
                   ? isActive || pathname === "/products"
-                    ? "border-brand-primary text-brand-primary bg-brand-primary/5"
-                    : "border-white/15 text-white/80 hover:border-brand-primary/60 hover:text-white"
+                    ? "border-brand-primary text-brand-primary bg-brand-primary/10"
+                    : "border-white/15 text-white/80 hover:border-brand-primary hover:text-white"
                   : isActive || pathname === "/products"
                   ? "border-brand-primary text-brand-primary"
                   : "border-border-light text-text-secondary hover:border-brand-primary hover:text-brand-primary"
               }`}
             >
-              {title}
+              {dark && !(isActive || pathname === "/products") && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -translate-x-full group-hover/pill:translate-x-0 bg-brand-primary/20 transition-transform duration-300 ease-out rounded-full pointer-events-none"
+                />
+              )}
+              <span className="relative z-10">{title}</span>
               <ChevronDown
-                className={`w-3 h-3 transition-transform duration-300 ${activeDropdown === title ? "rotate-180" : ""}`}
+                className={`relative z-10 w-3 h-3 transition-transform duration-300 ${activeDropdown === title ? "rotate-180" : ""}`}
               />
             </Link>
 
@@ -110,7 +117,7 @@ export function NavDropdowns({
                         >
                           <span
                             className={`transition-transform duration-200 group-hover:scale-110 ${
-                              isItemActive ? "text-white" : "text-navy-blue"
+                              isItemActive ? "text-white" : "text-primary-green"
                             }`}
                           >
                             {item.icon}
@@ -191,7 +198,7 @@ export function NavDropdownsPlain({
                         >
                           <span
                             className={`transition-transform duration-200 group-hover:scale-110 ${
-                              isItemActive ? "text-white" : "text-navy-blue"
+                              isItemActive ? "text-white" : "text-primary-green"
                             }`}
                           >
                             {item.icon}
@@ -227,170 +234,197 @@ export function MobileDrawer({
   return (
     <AnimatePresence>
       {open && (
+        <div className="fixed inset-0 z-[120] flex justify-end">
+          {/* Backdrop */}
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20, transition: { duration: 0.2 } }}
-            transition={{ type: "spring", stiffness: 100, damping: 20 }}
-            className="fixed inset-0 bg-bg-dark z-[120] flex flex-col overflow-y-auto"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
+          />
+
+          {/* Right Slide-Over Panel */}
+          <motion.aside
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", damping: 28, stiffness: 260 }}
+            data-lenis-prevent
+            className="relative z-10 w-full max-w-[380px] sm:max-w-[400px] bg-white h-full shadow-2xl p-7 sm:p-8 flex flex-col overflow-y-auto border-l-2 border-[#0F2D5C]"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between p-6 sm:px-8 border-b border-white/5 bg-bg-dark/80 backdrop-blur-md sticky top-0 z-10">
-              <Link href="/" className="flex items-center space-x-2" onClick={onClose}>
-                <div className="relative">
-                  <Image
-                    src="/logo.png"
-                    alt="Hanvrix Logo"
-                    width={44}
-                    height={44}
-                    className="w-10 h-10 object-contain"
-                  />
+            {/* Top Brand + Close Circle */}
+            <div className="flex items-start justify-between gap-4 mb-7">
+              <Link href="/" className="flex items-center gap-3 group" onClick={onClose}>
+                <Image
+                  src="/logo.png"
+                  alt="Hanvrix Logo"
+                  width={48}
+                  height={48}
+                  className="w-12 h-12 object-contain"
+                />
+                <div className="flex flex-col text-left">
+                  <span className="text-xl font-black tracking-tight text-[#0F2D5C] leading-none">
+                    HANVRIX<span className="text-primary-green">.</span>
+                  </span>
+                  <span className="text-[10px] font-bold tracking-[0.18em] text-slate-500 uppercase mt-1">
+                    EVERYDAY IS YOURS
+                  </span>
                 </div>
-                <span className="text-xl font-black tracking-tighter text-white">
-                  HANVRIX<span className="text-brand-primary">.</span>
-                </span>
               </Link>
+
               <button
                 onClick={onClose}
-                className="p-3 rounded-full bg-white/5 border border-white/10 text-white hover:bg-brand-primary hover:text-bg-dark transition-all duration-300"
+                aria-label="Close menu"
+                className="w-10 h-10 rounded-full bg-[#0F2D5C] hover:bg-primary-green text-white flex items-center justify-center shadow-md transition-colors duration-300 cursor-pointer shrink-0"
               >
-                <X className="h-6 w-6" />
+                <X className="w-4 h-4 stroke-[2.5]" />
               </button>
             </div>
 
-            {/* Content Body */}
-            <div className="flex-grow flex flex-col pt-8 pb-12 px-6 sm:px-8 max-w-lg mx-auto w-full">
-              <motion.div 
-                initial="hidden"
-                animate="visible"
-                exit="hidden"
-                variants={{
-                  hidden: { opacity: 0 },
-                  visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.1 } }
-                }}
-                className="space-y-6"
-              >
-                <div className="space-y-4">
-                  {navLinks.map((link) => {
-                    if (link.name === "Products") {
-                      return Object.entries(menuData).map(([title, items]) => {
-                        const isExpanded = expandedSection === title;
-                        return (
-                          <motion.div key={title} variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }} className="space-y-2">
-                            <div className="flex items-center justify-between py-2">
-                              <Link
-                                href="/products"
-                                className={`text-3xl md:text-4xl font-black uppercase tracking-tight transition-colors ${
-                                  pathname === "/products" ? "text-brand-primary" : "text-white/90 hover:text-brand-primary"
-                                }`}
-                                onClick={onClose}
-                              >
-                                {title}
-                              </Link>
-                              <button
-                                onClick={() => setExpandedSection(isExpanded ? null : title)}
-                                className="p-2 text-white/80 hover:text-brand-primary transition-colors"
-                              >
-                                <ChevronDown className={`w-6 h-6 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`} />
-                              </button>
-                            </div>
-                            
-                            <AnimatePresence>
-                              {isExpanded && (
-                                <motion.div
-                                  initial={{ opacity: 0, height: 0 }}
-                                  animate={{ opacity: 1, height: "auto" }}
-                                  exit={{ opacity: 0, height: 0 }}
-                                  className="pl-4 space-y-4 border-l-2 border-brand-primary/30 mt-2 overflow-hidden"
-                                >
-                                  {items.map((item) => {
-                                    const p = itemPath(title, item);
-                                    return (
-                                      <Link
-                                        key={item.name}
-                                        href={p}
-                                        className={`flex items-center space-x-4 text-[16px] font-bold uppercase transition-colors ${
-                                          pathname === p ? "text-brand-primary" : "text-white/60 hover:text-white"
-                                        }`}
-                                        onClick={onClose}
-                                      >
-                                        <span className="text-brand-primary bg-brand-primary/10 p-2 rounded-lg">{item.icon}</span>
-                                        <span>{item.name}</span>
-                                      </Link>
-                                    );
-                                  })}
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
-                          </motion.div>
-                        );
-                      });
-                    }
-
+            {/* Mobile & Tablet Navigation Links (hidden on desktop) */}
+            <div className="lg:hidden mb-6 pb-6 border-b border-slate-200/80 space-y-2 text-left">
+              {navLinks.map((link) => {
+                if (link.name === "Products") {
+                  return Object.entries(menuData).map(([title, items]) => {
+                    const isExpanded = expandedSection === title;
                     return (
-                      <motion.div key={link.name} variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}>
-                        <Link
-                          href={link.href}
-                          className={`block text-3xl md:text-4xl font-black uppercase tracking-tight transition-colors ${
-                            pathname === link.href ? "text-brand-primary" : "text-white hover:text-brand-primary"
-                          }`}
-                          onClick={onClose}
-                        >
-                          {link.name}
-                        </Link>
-                      </motion.div>
+                      <div key={title} className="space-y-1">
+                        <div className="flex items-center justify-between">
+                          <Link
+                            href="/products"
+                            onClick={onClose}
+                            className={`text-base font-extrabold py-1 transition-colors ${
+                              pathname === "/products" ? "text-primary-green" : "text-[#0F2D5C] hover:text-primary-green"
+                            }`}
+                          >
+                            {title}
+                          </Link>
+                          <button
+                            onClick={() => setExpandedSection(isExpanded ? null : title)}
+                            className="p-1.5 text-[#0F2D5C] hover:text-primary-green"
+                          >
+                            <ChevronDown className={`w-4 h-4 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
+                          </button>
+                        </div>
+                        {isExpanded && (
+                          <div className="pl-3 space-y-1.5 border-l-2 border-primary-green/30">
+                            {items.map((item) => {
+                              const p = itemPath(title, item);
+                              return (
+                                <Link
+                                  key={item.name}
+                                  href={p}
+                                  onClick={onClose}
+                                  className={`flex items-center gap-2.5 py-1 text-sm font-bold ${
+                                    pathname === p ? "text-primary-green" : "text-slate-600 hover:text-[#0F2D5C]"
+                                  }`}
+                                >
+                                  <span className="text-primary-green">{item.icon}</span>
+                                  <span>{item.name}</span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
                     );
-                  })}
-                </div>
-              </motion.div>
-
-              {/* Bottom Footer Area */}
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="mt-auto pt-12 space-y-8"
-              >
-                <div className="space-y-4">
-                  <div className="flex flex-col sm:flex-row gap-4 text-sm text-gray-300 pb-2">
-                    <a href="mailto:hanvrix@gmail.com" className="flex items-center gap-2 hover:text-brand-primary transition-colors">
-                      <Mail className="w-4 h-4 text-brand-primary" />
-                      <span>hanvrix@gmail.com</span>
-                    </a>
-                    <a href="tel:+918838213390" className="flex items-center gap-2 hover:text-brand-primary transition-colors">
-                      <Phone className="w-4 h-4 text-brand-primary" />
-                      <span>+91 8838213390</span>
-                    </a>
-                  </div>
-                  <div className="flex space-x-4">
-                    {[
-                      { name: "Facebook", icon: <Facebook key="fb" className="w-5 h-5" />, href: "https://www.facebook.com/hanvrix" },
-                      { name: "Twitter", icon: <Twitter key="tw" className="w-5 h-5" />, href: "https://x.com/hanvrix_tech" },
-                      { name: "LinkedIn", icon: <Linkedin key="li" className="w-5 h-5" />, href: "https://www.linkedin.com/company/hanvrix/" },
-                      { name: "Instagram", icon: <Instagram key="ig" className="w-5 h-5" />, href: "https://www.instagram.com/hanvrix?stkn=NnB1MXFqZWQ3NHlq" },
-                    ].map((item, i) => (
-                      <a
-                        key={i}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={item.name}
-                        className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/80 hover:bg-brand-primary hover:text-bg-dark transition-all duration-300"
-                      >
-                        {item.icon}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                <Link href="/contact" onClick={onClose} className="block w-full">
-                  <Button className="w-full h-[60px] text-lg justify-center shadow-[0_0_30px_rgba(32,192,151,0.3)]" variant="primary" showArrow={true}>
-                    Start Your Project
-                  </Button>
-                </Link>
-              </motion.div>
+                  });
+                }
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={onClose}
+                    className={`block text-base font-extrabold py-1 transition-colors ${
+                      pathname === link.href ? "text-primary-green" : "text-[#0F2D5C] hover:text-primary-green"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
             </div>
-          </motion.div>
+
+            {/* Company Description */}
+            <p className="text-slate-900 text-base sm:text-[17px] leading-relaxed font-medium text-left mb-7">
+              <span className="text-[#0F2D5C] font-bold">Hanvrix</span> is a technology and digital solutions company helping startups,
+              small businesses, and growing companies improve their business with websites,
+              software, ERP solutions, and digital marketing. We help businesses{" "}
+              <span className="text-[#0F2D5C] font-semibold">
+                work smarter, save time, and grow faster
+              </span>{" "}
+              with the right technology.
+            </p>
+
+            {/* Contact Info */}
+            <div className="text-left space-y-4 mb-7">
+              <div>
+                <h3 className="text-lg font-black text-[#0F2D5C] tracking-tight">
+                  Contact Info
+                </h3>
+                <div
+                  aria-hidden="true"
+                  className="h-[2.5px] w-24 rounded-full mt-1.5"
+                  style={{
+                    background: "linear-gradient(90deg, #0F2D5C 0%, #1E3A8A 45%, transparent 100%)",
+                    boxShadow: "0 0 8px rgba(15, 45, 92, 0.25)",
+                  }}
+                />
+              </div>
+
+              <div className="space-y-3.5 text-sm text-slate-700 font-medium">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-primary-green mt-1 shrink-0" />
+                  <span>Salem, Tamil Nadu, India</span>
+                </div>
+
+                <a
+                  href="mailto:hanvrix@gmail.com"
+                  className="flex items-center gap-3 hover:text-primary-green transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-primary-green shrink-0" />
+                  <span>hanvrix@gmail.com</span>
+                </a>
+
+                <div className="flex items-center gap-3">
+                  <Clock className="w-4 h-4 text-primary-green shrink-0" />
+                  <span>Monday – Friday, 9:00 AM – 6:00 PM</span>
+                </div>
+
+                <a
+                  href="tel:+918838213390"
+                  className="flex items-center gap-3 hover:text-primary-green transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-primary-green shrink-0" />
+                  <span>+91 8838213390</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Social Media Square Buttons */}
+            <div className="flex items-center gap-2.5">
+              {[
+                { name: "Facebook", icon: <Facebook className="w-4 h-4" />, href: "https://www.facebook.com/hanvrix" },
+                { name: "Instagram", icon: <Instagram className="w-4 h-4" />, href: "https://www.instagram.com/hanvrix?stkn=NnB1MXFqZWQ3NHlq" },
+                { name: "Twitter", icon: <Twitter className="w-4 h-4" />, href: "https://x.com/hanvrix_tech" },
+                { name: "LinkedIn", icon: <Linkedin className="w-4 h-4" />, href: "https://www.linkedin.com/company/hanvrix/" },
+              ].map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.name}
+                  className="w-10 h-10 rounded-lg bg-white border border-[#0F2D5C] text-primary-green hover:bg-primary-green hover:border-primary-green hover:text-[#0F2D5C] flex items-center justify-center transition-all duration-300"
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
+          </motion.aside>
+        </div>
       )}
     </AnimatePresence>
   );
@@ -414,13 +448,25 @@ export function EmbeddedNav() {
             <Image
               src="/logo.png"
               alt="Hanvrix Logo"
-              width={44}
-              height={44}
-              className="w-10 h-10 object-contain"
+              width={56}
+              height={56}
+              className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
             />
           </div>
-          <span className="text-xl font-black tracking-tighter text-white">
-            HANVRIX<span className="text-brand-primary">.</span>
+          <span className="relative inline-flex flex-col text-2xl font-black tracking-tighter text-white leading-none">
+            <span>
+              HANVRIX<span className="text-brand-primary">.</span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="h-[2.5px] rounded-full mt-1"
+              style={{
+                width: "56%",
+                marginLeft: "44%",
+                background: "linear-gradient(90deg, #15803D 0%, #22C55E 40%, transparent 100%)",
+                boxShadow: "0 0 8px rgba(34, 197, 94, 0.45)",
+              }}
+            />
           </span>
         </Link>
 
@@ -443,13 +489,19 @@ export function EmbeddedNav() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`font-semibold text-[13px] tracking-wide px-4 py-1.5 rounded-full border transition-all duration-300 ${
+                className={`relative overflow-hidden group font-semibold text-[13px] tracking-wide px-4 py-1.5 rounded-full border transition-colors duration-300 ${
                   isActive
-                    ? "border-brand-primary text-brand-primary bg-brand-primary/5"
-                    : "border-white/15 text-white/80 hover:border-brand-primary/60 hover:text-white"
+                    ? "border-brand-primary text-brand-primary bg-brand-primary/10"
+                    : "border-white/15 text-white/80 hover:border-brand-primary hover:text-white"
                 }`}
               >
-                {link.name}
+                {!isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -translate-x-full group-hover:translate-x-0 bg-brand-primary/20 transition-transform duration-300 ease-out rounded-full pointer-events-none"
+                  />
+                )}
+                <span className="relative z-10">{link.name}</span>
               </Link>
             );
           })}
@@ -457,16 +509,16 @@ export function EmbeddedNav() {
 
         {/* Right */}
         <div className="flex items-center gap-3 shrink-0">
-          <Link href="/contact" className="hidden lg:block">
-            <Button variant="primary" showArrow={true} className="h-[36px] px-4 text-[12px]">
-              Contact Us
-            </Button>
-          </Link>
           <button
             onClick={() => setMobileOpen(true)}
-            className="lg:hidden p-2 text-white hover:text-brand-primary transition-colors"
+            aria-label="Open menu"
+            className="w-11 h-11 rounded-full bg-primary-green hover:bg-[#0F2D5C] border border-white/15 text-white flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer group"
           >
-            <Menu className="w-6 h-6" />
+            <div className="flex flex-col gap-[4.5px] w-[18px]">
+              <span className="h-[2px] w-[11px] ml-auto rounded-full bg-white transition-all duration-300 group-hover:w-full" />
+              <span className="h-[2px] w-full rounded-full bg-white" />
+              <span className="h-[2px] w-[11px] mr-auto rounded-full bg-white transition-all duration-300 group-hover:w-full" />
+            </div>
           </button>
         </div>
       </nav>
@@ -506,10 +558,22 @@ export function StickyNav() {
             {/* Logo */}
             <Link href="/" className="flex items-center space-x-2 group shrink-0">
               <div className="relative transition-transform duration-300 group-hover:scale-105">
-                <Image src="/logo.png" alt="Hanvrix Logo" width={40} height={40} className="w-10 h-10 object-contain" />
+                <Image src="/logo.png" alt="Hanvrix Logo" width={48} height={48} className="w-11 h-11 sm:w-12 sm:h-12 object-contain" />
               </div>
-              <span className="text-lg font-black tracking-tighter text-brand-secondary">
-                HANVRIX<span className="text-brand-primary">.</span>
+              <span className="relative inline-flex flex-col text-xl font-black tracking-tighter text-brand-secondary leading-none">
+                <span>
+                  HANVRIX<span className="text-brand-primary">.</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-[2.5px] rounded-full mt-1"
+                  style={{
+                    width: "56%",
+                    marginLeft: "44%",
+                    background: "linear-gradient(90deg, #15803D 0%, #22C55E 40%, transparent 100%)",
+                    boxShadow: "0 0 8px rgba(34, 197, 94, 0.4)",
+                  }}
+                />
               </span>
             </Link>
 
@@ -545,16 +609,16 @@ export function StickyNav() {
 
             {/* Right */}
             <div className="flex items-center gap-3 shrink-0">
-              <Link href="/contact" className="hidden lg:block">
-                <Button variant="primary" showArrow={true} className="h-[36px] px-4 text-[12px]">
-                  Contact Us
-                </Button>
-              </Link>
               <button
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden p-2 text-brand-secondary hover:text-brand-primary transition-colors"
+                aria-label="Open menu"
+                className="w-10 h-10 rounded-full bg-primary-green hover:bg-[#0F2D5C] border border-primary-green/10 text-white flex items-center justify-center shadow-md transition-all duration-300 hover:scale-105 cursor-pointer group"
               >
-                <Menu className="w-6 h-6" />
+                <div className="flex flex-col gap-[4px] w-[16px]">
+                  <span className="h-[2px] w-[10px] ml-auto rounded-full bg-white transition-all duration-300 group-hover:w-full" />
+                  <span className="h-[2px] w-full rounded-full bg-white" />
+                  <span className="h-[2px] w-[10px] mr-auto rounded-full bg-white transition-all duration-300 group-hover:w-full" />
+                </div>
               </button>
             </div>
           </motion.nav>
