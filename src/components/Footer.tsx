@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, Instagram, Twitter, Linkedin, Github, Facebook } from "lucide-react";
+import { Mail, Phone, MapPin, Instagram, Twitter, Linkedin, Github, Facebook, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import FooterFloatingBg from "@/components/ui/FooterFloatingBg";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -48,6 +49,9 @@ const Footer = () => {
         <div className="hero-orb-1 absolute -top-32 -left-32 w-[600px] h-[600px] bg-primary-green/10 blur-[150px] rounded-full"></div>
       </div>
 
+      {/* Floating Particles & Geometric Shapes Behind Text */}
+      <FooterFloatingBg />
+
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 mb-10">
           {/* Brand Identity */}
@@ -59,7 +63,7 @@ const Footer = () => {
                   alt="Hanvrix Logo"
                   width={36}
                   height={36}
-                  className="w-9 h-9 object-contain"
+                  className="w-12 h-12 object-contain"
                 />
               </div>
               <span className="text-2xl font-black tracking-tighter text-white uppercase">
@@ -93,12 +97,22 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-6 text-[15px]">Company</h3>
+            <div className="mb-6">
+              <h3 className="text-white font-semibold text-[15px]">Company</h3>
+              <div
+                className="h-[2.5px] w-24 rounded-full mt-2"
+                style={{
+                  background: "linear-gradient(90deg, #4ADE80 0%, #16A34A 45%, transparent 100%)",
+                  boxShadow: "0 0 8px rgba(34, 197, 94, 0.35)",
+                }}
+              />
+            </div>
             <ul className="space-y-4 text-[14px]">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="hover:text-white transition-colors">
-                    {link.name}
+                  <Link href={link.href} className="group inline-flex items-center gap-2 hover:text-white transition-colors">
+                    <ChevronRight className="w-3.5 h-3.5 text-brand-primary group-hover:translate-x-1 transition-transform duration-300 shrink-0" />
+                    <span>{link.name}</span>
                   </Link>
                 </li>
               ))}
@@ -106,12 +120,22 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-6 text-[15px]">Services</h3>
+            <div className="mb-6">
+              <h3 className="text-white font-semibold text-[15px]">Services</h3>
+              <div
+                className="h-[2.5px] w-24 rounded-full mt-2"
+                style={{
+                  background: "linear-gradient(90deg, #4ADE80 0%, #16A34A 45%, transparent 100%)",
+                  boxShadow: "0 0 8px rgba(34, 197, 94, 0.35)",
+                }}
+              />
+            </div>
             <ul className="space-y-4 text-[14px]">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="hover:text-white transition-colors">
-                    {link.name}
+                  <Link href={link.href} className="group inline-flex items-center gap-2 hover:text-white transition-colors">
+                    <ChevronRight className="w-3.5 h-3.5 text-brand-primary group-hover:translate-x-1 transition-transform duration-300 shrink-0" />
+                    <span>{link.name}</span>
                   </Link>
                 </li>
               ))}
@@ -119,12 +143,22 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-6 text-[15px]">Products</h3>
+            <div className="mb-6">
+              <h3 className="text-white font-semibold text-[15px]">Products</h3>
+              <div
+                className="h-[2.5px] w-24 rounded-full mt-2"
+                style={{
+                  background: "linear-gradient(90deg, #4ADE80 0%, #16A34A 45%, transparent 100%)",
+                  boxShadow: "0 0 8px rgba(34, 197, 94, 0.35)",
+                }}
+              />
+            </div>
             <ul className="space-y-4 text-[14px]">
               {footerLinks.products.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="hover:text-white transition-colors">
-                    {link.name}
+                  <Link href={link.href} className="group inline-flex items-center gap-2 hover:text-white transition-colors">
+                    <ChevronRight className="w-3.5 h-3.5 text-brand-primary group-hover:translate-x-1 transition-transform duration-300 shrink-0" />
+                    <span>{link.name}</span>
                   </Link>
                 </li>
               ))}
