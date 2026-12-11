@@ -9,11 +9,17 @@ import {
   Coffee, ClipboardCheck, SearchCheck, Rocket, Globe, TrendingUp, Cloud
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import Button from "@/components/ui/Button";
 import ServicesSlider from "@/components/ui/ServicesSlider";
 import { FadeIn } from "@/components/ui/FadeIn";
 import HeroNav from "@/components/HeroNav";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import HeroPhoneShowcase from "@/components/ui/HeroPhoneShowcase";
+import HeroGridBg from "@/components/ui/HeroGridBg";
+import OurProcessSection from "@/components/ui/OurProcessSection";
+import ParallaxAboutImage from "@/components/ui/ParallaxAboutImage";
+import ScrollTextReveal from "@/components/ui/ScrollTextReveal";
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -139,209 +145,163 @@ export default function Home() {
   return (
     <div className="bg-background overflow-hidden">
       
-      {/* 1. HERO SECTION — Full Width Hero with heroBG.png Background */}
-      <section 
-        className="relative w-full bg-[#0B0F17] overflow-hidden bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/images/heroBG.png')" }}
-      >
-        {/* Subtle Dark Overlay for contrast & text legibility */}
-        <div className="absolute inset-0 bg-black/40 pointer-events-none"></div>
-
-        {/* Ambient Glow, Animated Tech Grid & Bottom Fade */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="hero-grid-bg absolute inset-0"></div>
-          <div className="hero-orb-1 absolute -top-32 -right-32 w-[650px] h-[650px] bg-primary-green/15 blur-[160px] rounded-full"></div>
-          <div className="hero-orb-2 absolute -bottom-32 -left-32 w-[500px] h-[500px] bg-[#0F2D5C]/30 blur-[150px] rounded-full"></div>
-          <div className="hero-orb-3 absolute top-1/2 left-1/2 w-[420px] h-[420px] bg-primary-green/10 blur-[140px] rounded-full"></div>
-          <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-[#0B0F17]"></div>
-        </div>
+      {/* 1. HERO SECTION — Sleek Dark Vertical-Rectangle Grid Background */}
+      <section className="relative w-full bg-[#060807] overflow-hidden">
+        {/* Separate Vertical-Rectangle Grid & Organic Fade Background */}
+        <HeroGridBg />
 
         {/* ─── EMBEDDED NAVBAR ─── */}
         <HeroNav />
 
         {/* ─── HERO CONTENT ─── */}
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 pt-6 sm:pt-10 pb-6 md:pb-8 relative z-10 text-center">
-          {/* Floating Air Pills around Centered Hero (Desktop) */}
-          <div className="hidden lg:block pointer-events-none select-none">
-            {[
-              {
-                label: "Digital Marketing",
-                icon: <TrendingUp className="w-3.5 h-3.5 text-[#22C55E]" />,
-                pos: "left-[2%] xl:left-[5%] top-[14%]",
-                dy: [-8, 8, -8],
-                dx: [-4, 4, -4],
-                duration: 5.5,
-              },
-              {
-                label: "Web Development",
-                icon: <Globe className="w-3.5 h-3.5 text-[#22C55E]" />,
-                pos: "right-[3%] xl:right-[6%] top-[18%]",
-                dy: [8, -8, 8],
-                dx: [4, -4, 4],
-                duration: 6,
-              },
-              {
-                label: "Mobile App",
-                icon: <Smartphone className="w-3.5 h-3.5 text-[#22C55E]" />,
-                pos: "left-[1%] xl:left-[3%] top-[48%]",
-                dy: [-10, 6, -10],
-                dx: [5, -3, 5],
-                duration: 6.5,
-              },
-              {
-                label: "Growth",
-                icon: <Rocket className="w-3.5 h-3.5 text-[#22C55E]" />,
-                pos: "right-[2%] xl:right-[5%] top-[54%]",
-                dy: [-7, 9, -7],
-                dx: [-5, 3, -5],
-                duration: 5.8,
-              },
-              {
-                label: "Proper Solution",
-                icon: <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" />,
-                pos: "left-[4%] xl:left-[8%] bottom-[14%]",
-                dy: [7, -7, 7],
-                dx: [-3, 5, -3],
-                duration: 6.2,
-              },
-            ].map((pill) => (
-              <motion.div
-                key={pill.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{
-                  opacity: 0.92,
-                  scale: 1,
-                  y: pill.dy,
-                  x: pill.dx,
-                }}
-                transition={{
-                  opacity: { duration: 0.6 },
-                  scale: { duration: 0.6 },
-                  y: { duration: pill.duration, repeat: Infinity, ease: "easeInOut" },
-                  x: { duration: pill.duration * 1.2, repeat: Infinity, ease: "easeInOut" },
-                }}
-                className={`absolute ${pill.pos} z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] border border-[#22C55E]/30 backdrop-blur-md shadow-[0_8px_28px_rgba(22,163,74,0.14)]`}
-              >
-                <span className="p-1 rounded-full bg-[#16A34A]/20">{pill.icon}</span>
-                <span className="text-xs font-bold text-gray-100 tracking-wide whitespace-nowrap">
-                  {pill.label}
-                </span>
-              </motion.div>
-            ))}
-          </div>
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 pt-6 sm:pt-10 pb-8 md:pb-12 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Column (Content Maintained + Reference UI) */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              {/* Top Badge & Ticker Dots */}
+              <FadeIn direction="up">
+                <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/[0.04] border border-primary-green/30 backdrop-blur-md">
+                  <Zap className="w-3.5 h-3.5 text-[#22C55E] fill-[#22C55E] animate-pulse" />
+                  <span className="text-gray-200 uppercase tracking-widest text-[11px] font-semibold">
+                    Every Day Is Yours
+                  </span>
+                  <div className="hidden sm:flex items-center gap-1.5 ml-2 border-l border-white/10 pl-3">
+                    {headlines.map((_, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setCurrentHeadline(idx)}
+                        className={`h-1.5 rounded-full transition-all duration-500 ${
+                          currentHeadline === idx
+                            ? "w-5 bg-[#22C55E]"
+                            : "w-1.5 bg-white/20 hover:bg-white/40"
+                        }`}
+                        aria-label={`Slide ${idx + 1}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </FadeIn>
 
-          <div className="max-w-4xl mx-auto flex flex-col items-center space-y-6 relative z-10">
-            {/* Top Badge & Ticker Dots */}
-            <FadeIn direction="up">
-              <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#0F2419]/80 border border-primary-green/30 backdrop-blur-md">
-                <Zap className="w-3.5 h-3.5 text-primary-green fill-primary-green animate-pulse" />
-                <span className="text-gray-200 uppercase tracking-widest text-[12px] font-semibold">Every Day Is Yours</span>
-                <div className="hidden sm:flex items-center gap-1.5 ml-2 border-l border-white/10 pl-3">
-                  {headlines.map((_, idx) => (
-                    <button
+              {/* Rotating Main Headline with Clockwise Pen-Drawn Circle */}
+              <FadeIn direction="up" delay={0.1}>
+                <div className="min-h-[140px] sm:min-h-[175px] lg:min-h-[195px] flex items-center overflow-visible">
+                  <AnimatePresence mode="wait">
+                    <motion.h1
+                      key={currentHeadline}
+                      initial={{ opacity: 0, y: 15, filter: "blur(4px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, y: -15, filter: "blur(4px)" }}
+                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                      className="text-[32px] sm:text-5xl lg:text-[52px] xl:text-[58px] font-black text-white tracking-tight leading-[1.12]"
+                    >
+                      {headlines[currentHeadline].line1}{" "}
+                      <br />
+                      <span className="relative inline-block text-[#22C55E] pb-2">
+                        {headlines[currentHeadline].highlight}
+                        <svg
+                          viewBox="0 0 240 16"
+                          fill="none"
+                          aria-hidden="true"
+                          className="w-full h-3 sm:h-3.5 mt-0.5 block overflow-visible"
+                          preserveAspectRatio="none"
+                        >
+                          <motion.path
+                            d="M 4 12 Q 120 1 236 11"
+                            stroke="#22C55E"
+                            strokeWidth="3.5"
+                            strokeLinecap="round"
+                            fill="none"
+                            initial={{ pathLength: 0, opacity: 0 }}
+                            animate={{ pathLength: 1, opacity: 1 }}
+                            transition={{
+                              pathLength: { duration: 0.65, delay: 0.35, ease: "easeInOut" },
+                              opacity: { duration: 0.15, delay: 0.35 },
+                            }}
+                          />
+                        </svg>
+                      </span>
+                    </motion.h1>
+                  </AnimatePresence>
+                </div>
+              </FadeIn>
+
+              {/* Subtitle Paragraph */}
+              <FadeIn direction="up" delay={0.2}>
+                <p className="text-gray-400 text-sm sm:text-base lg:text-[17px] max-w-xl leading-relaxed font-normal">
+                  Hanvrix helps businesses grow with custom software, websites, mobile apps, ERP solutions, and digital marketing services designed to make everyday business easier.
+                </p>
+              </FadeIn>
+
+              {/* 4 Core Services Clean Divided Strip */}
+              <FadeIn direction="up" delay={0.3}>
+                <div className="pt-2 grid grid-cols-2 sm:inline-grid sm:grid-cols-4 gap-4 sm:gap-0 sm:divide-x sm:divide-white/15">
+                  {[
+                    { line1: "Web", line2: "Development", icon: <Globe className="w-7 h-7 text-[#22C55E] stroke-[1.7]" /> },
+                    { line1: "Custom", line2: "Software", icon: <Code2 className="w-7 h-7 text-[#22C55E] stroke-[1.7]" /> },
+                    { line1: "Digital", line2: "Marketing", icon: <TrendingUp className="w-7 h-7 text-[#22C55E] stroke-[1.7]" /> },
+                    { line1: "ERP & SaaS", line2: "Solutions", icon: <Cloud className="w-7 h-7 text-[#22C55E] stroke-[1.7]" /> },
+                  ].map((svc, idx) => (
+                    <Link
                       key={idx}
-                      onClick={() => setCurrentHeadline(idx)}
-                      className={`h-1.5 rounded-full transition-all duration-500 ${
-                        currentHeadline === idx ? "w-5 bg-primary-green" : "w-1.5 bg-white/20 hover:bg-white/40"
-                      }`}
-                      aria-label={`Slide ${idx + 1}`}
-                    />
+                      href="/services"
+                      className={`flex items-center gap-3 group ${idx > 0 ? "sm:pl-5" : ""} ${idx < 3 ? "sm:pr-5" : ""}`}
+                    >
+                      <span className="shrink-0 group-hover:scale-110 transition-transform duration-300">
+                        {svc.icon}
+                      </span>
+                      <span className="text-xs sm:text-[13px] font-medium text-gray-200 group-hover:text-white leading-tight transition-colors">
+                        {svc.line1} <br />
+                        {svc.line2}
+                      </span>
+                    </Link>
                   ))}
                 </div>
-              </div>
-            </FadeIn>
+              </FadeIn>
 
-            {/* Rotating Main Headline */}
-            <FadeIn direction="up" delay={0.1} className="w-full">
-              <div className="min-h-[120px] sm:min-h-[160px] lg:min-h-[190px] flex items-center justify-center overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.h1
-                    key={currentHeadline}
-                    initial={{ opacity: 0, y: 15, filter: "blur(4px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -15, filter: "blur(4px)" }}
-                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-[32px] sm:text-5xl lg:text-[54px] xl:text-[62px] font-black text-white tracking-tight leading-[1.08] text-center"
-                  >
-                    {headlines[currentHeadline].line1}{" "}
-                    <br />
-                    <span className="relative inline-block text-[#22C55E] font-handwriting text-[34px] sm:text-5xl lg:text-[56px] xl:text-[64px] font-normal leading-none pb-2">
-                      {headlines[currentHeadline].highlight}
-                      <svg
-                        viewBox="0 0 220 16"
-                        fill="none"
-                        aria-hidden="true"
-                        className="w-full h-3 sm:h-3.5 mt-0.5 block"
-                        preserveAspectRatio="none"
-                      >
-                        <path
-                          d="M 4 12 Q 110 1 216 11 Q 110 6 4 12 Z"
-                          fill="#22C55E"
-                        />
-                      </svg>
-                    </span>
-                  </motion.h1>
-                </AnimatePresence>
-              </div>
-            </FadeIn>
-
-            {/* Subtitle Paragraph */}
-            <FadeIn direction="up" delay={0.2}>
-              <p className="text-gray-300 text-sm sm:text-base lg:text-[17px] max-w-[780px] mx-auto leading-relaxed font-normal text-center">
-                Hanvrix helps businesses grow with custom software, websites, mobile apps, ERP solutions, and digital marketing services designed to make everyday business easier.
-              </p>
-            </FadeIn>
-
-            {/* 4 Core Services Strip */}
-            <FadeIn direction="up" delay={0.3} className="w-full">
-              <div className="pt-2 mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 sm:divide-x sm:divide-white/10 max-w-3xl">
-                {[
-                  { label: "Web Development", icon: <Globe className="w-4 h-4 text-primary-green shrink-0" /> },
-                  { label: "Custom Software", icon: <Code2 className="w-4 h-4 text-primary-green shrink-0" /> },
-                  { label: "Digital Marketing", icon: <TrendingUp className="w-4 h-4 text-primary-green shrink-0" /> },
-                  { label: "ERP & SaaS Solutions", icon: <Cloud className="w-4 h-4 text-primary-green shrink-0" /> },
-                ].map((svc, idx) => (
+              {/* CTA Buttons */}
+              <FadeIn direction="up" delay={0.4}>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
-                    key={idx}
-                    href="/services"
-                    className="flex items-center justify-center gap-2.5 group px-2 sm:px-3"
+                    href="/contact"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-[#060807] font-extrabold text-xs sm:text-sm shadow-[0_8px_24px_rgba(34,197,94,0.28)] transition-all duration-300 hover:scale-[1.02]"
                   >
-                    <span className="p-2 rounded-full bg-primary-green/10 border border-primary-green/25 group-hover:bg-primary-green/20 transition-colors shrink-0">
-                      {svc.icon}
-                    </span>
-                    <span className="text-xs font-semibold text-gray-200 group-hover:text-white leading-snug transition-colors text-left">
-                      {svc.label}
-                    </span>
+                    <span>Book Free Consultation</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
-                ))}
-              </div>
-            </FadeIn>
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 text-white font-bold text-xs sm:text-sm transition-all"
+                  >
+                    <span>Our Services</span>
+                  </Link>
+                </div>
+              </FadeIn>
 
-            {/* CTA Buttons */}
-            <FadeIn direction="up" delay={0.4}>
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-                <Link href="/contact">
-                  <Button variant="primary" showArrow={true} className="px-7 py-3.5 text-sm sm:text-base font-bold rounded-full shadow-[0_8px_25px_rgba(22,163,74,0.35)]">
-                    Book Free Consultation
-                  </Button>
-                </Link>
-                <Link href="/services" className="group flex items-center space-x-2.5 px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/25 text-white font-bold text-sm sm:text-base transition-all backdrop-blur-sm">
-                  <span>Our Services</span>
-                  <ArrowRight className="w-4 h-4 text-primary-green group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            </FadeIn>
+              {/* Trust Info + Social Links */}
+              <FadeIn direction="up" delay={0.5}>
+                <div className="pt-2 space-y-4">
+                  <div className="flex items-center gap-2 text-xs text-gray-400 font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" />
+                    <span>
+                      <span className="text-[#22C55E] font-bold">Complete Business Solutions</span> for smarter work & faster growth
+                    </span>
+                  </div>
+                  <SocialLinks />
+                </div>
+              </FadeIn>
+            </div>
+
+            {/* Right Column: Separate Phone Service Showcase */}
+            <div className="lg:col-span-5">
+              <FadeIn direction="left" delay={0.25}>
+                <HeroPhoneShowcase />
+              </FadeIn>
+            </div>
           </div>
 
-          {/* Bottom Content: Row 1 Social Links, Row 2 Scroll to Explore */}
-          <div className="mt-8 pt-4 space-y-6">
-            {/* Row 1: Social Links */}
-            <FadeIn direction="up" delay={0.5} className="flex items-center justify-center">
-              <SocialLinks />
-            </FadeIn>
-
-            {/* Row 2: Centered Scroll to Explore Widget */}
-            <FadeIn direction="up" delay={0.6} className="flex items-center justify-center pt-2">
+          {/* Centered Scroll to Explore Widget */}
+          <div className="mt-8 pt-2">
+            <FadeIn direction="up" delay={0.6} className="flex items-center justify-center">
               <button
                 onClick={() => {
                   window.scrollTo({
@@ -379,120 +339,49 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. OUR PROCESS (WORKING PROCESS ZIGZAG FLOWCHART SECTION) */}
-      <section className="py-20 lg:py-28 bg-white relative overflow-hidden border-t border-slate-100 min-h-[900px] flex items-center">
-        <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          {/* Left Vertical Rotated Title Banner — Centered Vertically */}
-          <div className="hidden xl:flex absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-20 items-center justify-center">
-            <h2 className="text-4xl sm:text-5xl lg:text-5xl font-black uppercase tracking-wider [writing-mode:vertical-rl] rotate-180 select-none">
-              <span className="text-[#0F2D5C]">OUR </span>
-              <span className="text-primary-green">PROCESS</span>
-            </h2>
-          </div>
+      {/* ABOUT HANVRIX SECTION */}
+      <section className="py-14 lg:py-20 bg-white relative overflow-hidden">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            {/* Left: Sharp Editorial Image with Scroll Parallax */}
+            <div className="lg:col-span-6 relative">
+              <ParallaxAboutImage />
+            </div>
 
-          {/* Mobile/Tablet Top Heading */}
-          <div className="xl:hidden text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#DCFCE7] text-primary-green-dark font-bold text-xs uppercase tracking-wider mb-3">
-              OUR PROCESS
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-[#0F2D5C] tracking-tight">
-              Seamless 5-Step Development Flow
-            </h2>
-          </div>
+            {/* Right: Clean Editorial About Content */}
+            <div className="lg:col-span-6 text-left">
+              <FadeIn direction="left" delay={0.1}>
+                <div className="space-y-5 max-w-xl">
+                  <span className="inline-block text-xs font-semibold text-primary-green tracking-wide">
+                    About Hanvrix
+                  </span>
 
-          {/* Zigzag Snake Flowchart Grid */}
-          <div className="xl:ml-36 max-w-[1100px] mx-auto space-y-12 lg:space-y-16 relative">
-            
-            {steps.map((item, idx) => {
-              const isEven = idx % 2 === 0;
+                  <h2 className="text-3xl sm:text-4xl lg:text-[42px] text-[#0F2D5C] tracking-tight leading-[1.15]">
+                    <span className="font-black">Making Business Easier</span>{" "}
+                    <span className="font-normal">with Technology.</span>
+                  </h2>
 
-              return (
-                <div key={idx} className="relative">
+                  <p className="text-base sm:text-[17px] font-bold text-[#0F2D5C] leading-snug pt-1">
+                    Our goal is simple — understand your business, solve your problems, save your time, and help you grow.
+                  </p>
 
-                  {/* Step Card — scroll-triggered, slides in from alternating sides */}
-                  <FadeIn
-                    direction={isEven ? "right" : "left"}
-                    delay={0.1}
-                  >
-                    <div className={`flex flex-col sm:flex-row items-start gap-6 max-w-[540px] ${isEven ? 'mr-auto' : 'ml-auto'}`}>
-
-                      {/* Round Soft-Green Icon Circle */}
-                      <div className="relative shrink-0">
-                        <div className="w-24 h-24 rounded-full bg-[#EBF7EE] border border-primary-green/20 flex items-center justify-center shadow-xs">
-                          {item.icon}
-                        </div>
-                      </div>
-
-                      {/* Step Content Block */}
-                      <div className="space-y-2 text-left">
-                        <div className="flex items-center gap-3">
-                          <span className="w-8 h-8 rounded-full bg-[#EBF7EE] border border-primary-green/40 text-primary-green font-extrabold text-sm flex items-center justify-center shrink-0">
-                            {item.num}
-                          </span>
-                          <h3 className="text-2xl font-extrabold text-[#0F2D5C]">
-                            {item.title}
-                          </h3>
-                        </div>
-                        <p className="text-slate-600 text-sm leading-relaxed font-normal">
-                          {item.desc}
-                        </p>
-                      </div>
-
-                    </div>
-                  </FadeIn>
-
-                  {/* Arrow — draws itself after step appears */}
-                  {idx < steps.length - 1 && (
-                    <div
-                      className="hidden xl:block absolute z-0 pointer-events-none"
-                      style={{
-                        top: isEven ? "85px" : "45px",
-                        left: isEven ? "530px" : "auto",
-                        right: isEven ? "auto" : "580px",
-                        width: "380px",
-                        height: "160px",
-                      }}
-                    >
-                      <svg className="w-full h-full" viewBox="0 0 210 160" fill="none">
-                        <defs>
-                          <marker id={`arrowhead-green-${idx}`} markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
-                            <polygon points="0 0, 8 4, 0 8" fill="#16A34A" />
-                          </marker>
-                          <marker id={`dot-green-${idx}`} markerWidth="6" markerHeight="6" refX="3" refY="3">
-                            <circle cx="3" cy="3" r="3" fill="#16A34A" />
-                          </marker>
-                        </defs>
-
-                        <motion.path
-                          d={
-                            isEven
-                              ? "M 10 10 H 270 A 20 20 0 0 1 280 30 V 100"
-                              : "M 280 10 H 20 A 20 20 0 0 0 5 30 V 100"
-                          }
-                          stroke="#16A34A"
-                          strokeWidth="2"
-                          strokeDasharray="6 6"
-                          fill="none"
-                          markerStart={`url(#dot-green-${idx})`}
-                          markerEnd={`url(#arrowhead-green-${idx})`}
-                          initial={{ strokeDashoffset: 360, opacity: 0 }}
-                          whileInView={{ strokeDashoffset: 0, opacity: 1 }}
-                          viewport={{ once: true, margin: "-60px" }}
-                          transition={{ duration: 0.7, ease: "easeInOut", delay: 0.2 }}
-                        />
-                      </svg>
-                    </div>
-                  )}
-
+                  <div className="space-y-3 text-slate-600 text-[13.5px] sm:text-sm leading-relaxed font-normal">
+                    <p>
+                      At Hanvrix, we believe every business deserves the right technology to grow. We help startups, small businesses, and growing companies solve everyday business challenges through smart and simple solutions.
+                    </p>
+                    <p>
+                      From building websites and software to managing business operations with ERP systems and reaching more customers through digital marketing, we provide solutions that make business easier.
+                    </p>
+                  </div>
                 </div>
-              );
-            })}
-
+              </FadeIn>
+            </div>
           </div>
-
         </div>
       </section>
+
+      {/* 2. OUR PROCESS (SCROLL-DRIVEN MOTION TIMELINE) */}
+      <OurProcessSection steps={steps} />
 
       
       {/* 3. INFINITE MARQUEE STRIP — High-Tech Emerald Theme */}
@@ -550,6 +439,14 @@ export default function Home() {
               <span className="text-[#0F2D5C]">WHAT WE </span>
               <span className="text-primary-green">DO</span>
             </h2>
+          </div>
+
+          {/* Intro Content Above Services Grid — Scroll Gray-to-Navy Reveal */}
+          <div className="max-w-[1240px] xl:ml-32 mx-auto px-4 sm:px-8 pt-2 pb-6 text-left">
+            <ScrollTextReveal
+              text="At Hanvrix, we help businesses across Salem and Tamil Nadu build a strong foundation with the right technology, smart software solutions, and effective digital marketing. From simplifying daily operations to reaching more customers, we help businesses work better and grow faster."
+              className="text-sm sm:text-base lg:text-[17px] leading-relaxed font-semibold max-w-4xl border-l-4 border-primary-green pl-4"
+            />
           </div>
 
           <FadeIn direction="up">
