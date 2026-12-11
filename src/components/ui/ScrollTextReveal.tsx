@@ -15,8 +15,8 @@ function Word({
   const opacity = useTransform(progress, range, [0, 1]);
 
   return (
-    <span className="relative inline-block mr-[0.28em]">
-      <span className="text-slate-400/70">{word}</span>
+    <span className="relative inline-block mr-[0.26em]">
+      <span className="text-slate-400/55">{word}</span>
       <motion.span
         style={{ opacity }}
         className="absolute left-0 top-0 text-[#0F2D5C]"
@@ -43,7 +43,7 @@ export default function ScrollTextReveal({
   });
 
   return (
-    <p ref={containerRef} className={className}>
+    <p ref={containerRef} className={`w-full ${className}`}>
       {words.map((word, i) => {
         const start = i / words.length;
         const end = start + 1 / words.length;

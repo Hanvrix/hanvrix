@@ -17,7 +17,7 @@ export default function OurProcessSection({ steps }: { steps: ProcessStep[] }) {
   const activeStep = steps[activeIndex] ?? steps[0];
 
   return (
-    <section className="py-12 lg:py-16 bg-white relative overflow-hidden border-t border-slate-100">
+    <section className="py-6 lg:py-8 bg-white relative overflow-hidden">
       {/* Blurred Hanvrix Logo Watermark in Background */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
         <div className="relative w-[300px] h-[300px] sm:w-[420px] sm:h-[420px] lg:w-[480px] lg:h-[480px] opacity-[0.05] blur-[3px]">

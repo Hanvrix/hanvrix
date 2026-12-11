@@ -72,17 +72,17 @@ export default function Home() {
   ];
 
   const marqueeItems = [
+    { title: "Web Application Development", icon: <Code2 className="w-5 h-5 shrink-0" /> },
+    { title: "Mobile App Development", icon: <Smartphone className="w-5 h-5 shrink-0" /> },
+    { title: "Digital Marketing", icon: <Megaphone className="w-5 h-5 shrink-0" /> },
     { title: "Garments ERP", icon: <Shirt className="w-5 h-5 shrink-0" /> },
     { title: "Textile ERP", icon: <Layers className="w-5 h-5 shrink-0" /> },
     { title: "Custom ERP Solutions", icon: <Database className="w-5 h-5 shrink-0" /> },
     { title: "Inventory Management", icon: <Box className="w-5 h-5 shrink-0" /> },
     { title: "Billing Automation", icon: <FileText className="w-5 h-5 shrink-0" /> },
-    { title: "AI Automation", icon: <Sparkles className="w-5 h-5 shrink-0" /> },
-    { title: "Web Application Development", icon: <Code2 className="w-5 h-5 shrink-0" /> },
-    { title: "Mobile App Development", icon: <Smartphone className="w-5 h-5 shrink-0" /> },
+    { title: "AI Automation", icon: <Sparkles className="w-5 h-5 shrink-0" /> },    
     { title: "E-Commerce Development", icon: <ShoppingCart className="w-5 h-5 shrink-0" /> },
-    { title: "CRM Solutions", icon: <Users className="w-5 h-5 shrink-0" /> },
-    { title: "Digital Marketing", icon: <Megaphone className="w-5 h-5 shrink-0" /> },
+    { title: "CRM Solutions", icon: <Users className="w-5 h-5 shrink-0" /> },   
     { title: "Google & Meta Ads", icon: <Target className="w-5 h-5 shrink-0" /> },
   ];
 
@@ -340,38 +340,57 @@ export default function Home() {
       </section>
 
       {/* ABOUT HANVRIX SECTION */}
-      <section className="py-14 lg:py-20 bg-white relative overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            {/* Left: Sharp Editorial Image with Scroll Parallax */}
-            <div className="lg:col-span-6 relative">
+      <section className="py-8 lg:py-12 bg-white relative overflow-hidden">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-10">
+          {/* Full-Width Editorial Heading */}
+          <FadeIn direction="up" delay={0.05}>
+            <div className="w-full text-left space-y-3">
+              <div>
+                <span className="inline-block text-xs sm:text-sm font-semibold text-primary-green tracking-wide">
+                  About <span className="text-[#0F2D5C]">Hanvrix<span className="text-primary-green">.</span></span>
+                </span>
+                <div
+                  aria-hidden="true"
+                  className="h-[2.5px] w-24 rounded-full mt-1.5"
+                  style={{
+                    background: "linear-gradient(90deg, #15803D 0%, #16A34A 45%, transparent 100%)",
+                    boxShadow: "0 0 8px rgba(22, 163, 74, 0.28)",
+                  }}
+                />
+              </div>
+
+              <h2 className="w-full text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px] text-[#0F2D5C] tracking-tight leading-[1.12]">
+                <span className="font-black">Making Your Business Better,</span>{" "}
+                <span className="font-normal text-primary-green">Every Day.</span>
+              </h2>
+
+              <p className="w-full text-base sm:text-lg lg:text-xl font-bold text-[#0F2D5C] leading-snug">
+                Our goal is simple — understand your business, solve your problems, save your time, and help you grow.
+              </p>
+            </div>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            {/* Left: Smaller Editorial Image with Scroll Parallax & Floating Quote */}
+            <div className="lg:col-span-4 relative">
               <ParallaxAboutImage />
             </div>
 
             {/* Right: Clean Editorial About Content */}
-            <div className="lg:col-span-6 text-left">
+            <div className="lg:col-span-8 text-left">
               <FadeIn direction="left" delay={0.1}>
-                <div className="space-y-5 max-w-xl">
-                  <span className="inline-block text-xs font-semibold text-primary-green tracking-wide">
-                    About Hanvrix
-                  </span>
-
-                  <h2 className="text-3xl sm:text-4xl lg:text-[42px] text-[#0F2D5C] tracking-tight leading-[1.15]">
-                    <span className="font-black">Making Business Easier</span>{" "}
-                    <span className="font-normal">with Technology.</span>
-                  </h2>
-
-                  <p className="text-base sm:text-[17px] font-bold text-[#0F2D5C] leading-snug pt-1">
-                    Our goal is simple — understand your business, solve your problems, save your time, and help you grow.
-                  </p>
-
-                  <div className="space-y-3 text-slate-600 text-[13.5px] sm:text-sm leading-relaxed font-normal">
+                <div className="space-y-4 max-w-3xl">
+                  <div className="space-y-3.5 text-slate-600 text-sm sm:text-[18px] leading-relaxed font-normal">
                     <p>
-                      At Hanvrix, we believe every business deserves the right technology to grow. We help startups, small businesses, and growing companies solve everyday business challenges through smart and simple solutions.
+                      Hanvrix is a technology and digital solutions company based in Salem, Tamil Nadu, India. We started with a simple idea — to help businesses solve their problems, improve their daily work, and grow with the right technology.
                     </p>
                     <p>
-                      From building websites and software to managing business operations with ERP systems and reaching more customers through digital marketing, we provide solutions that make business easier.
+                      We believe that every business, whether small or large, deserves simple and useful technology. Many businesses still spend too much time on manual work, managing daily operations, and finding new customers. Our goal is to make these things easier through practical technology solutions.
                     </p>
+                    <p>
+                      At Hanvrix, we see every business challenge as an opportunity to create something better. We are here to support businesses at every stage of their growth — from getting started online to managing and improving their entire business.
+                    </p>
+                    <p className="font-bold text-[#0F2D5C]">Your Business. Our Technology. A Better Future.</p>
                   </div>
                 </div>
               </FadeIn>
@@ -386,7 +405,7 @@ export default function Home() {
       
       {/* 3. INFINITE MARQUEE STRIP — High-Tech Emerald Theme */}
       <div 
-        className="marquee-container relative border-y border-primary-green/30 py-9 overflow-hidden select-none flex whitespace-nowrap bg-cover bg-center bg-no-repeat shadow-[0_0_30px_rgba(22,163,74,0.1)]"
+        className="marquee-container relative border-y border-primary-green/30 py-4 sm:py-5 overflow-hidden select-none flex whitespace-nowrap bg-cover bg-center bg-no-repeat shadow-[0_0_30px_rgba(22,163,74,0.1)]"
         style={{ backgroundImage: "url('/images/heroBG.png')" }}
       >
         {/* Dark Emerald Glow Overlay */}
@@ -403,8 +422,8 @@ export default function Home() {
         <div className="relative z-10 flex w-full">
           <div className="animate-marquee flex gap-12 shrink-0 items-center pr-12">
             {marqueeItems.map((item, idx) => (
-              <div key={idx} className="flex items-center gap-3.5 text-white font-semibold tracking-wider uppercase select-none">
-                <span className="p-2.5 rounded-xl bg-gradient-to-br from-primary-green/25 to-primary-green/10 border border-primary-green/40 text-primary-green shadow-xs backdrop-blur-md">
+              <div key={idx} className="flex items-center gap-3 text-white text-sm font-semibold tracking-wider uppercase select-none">
+                <span className="p-2 rounded-lg bg-gradient-to-br from-primary-green/25 to-primary-green/10 border border-primary-green/40 text-primary-green shadow-xs backdrop-blur-md">
                   {item.icon}
                 </span>
                 <span className="drop-shadow-sm">{item.title}</span>
@@ -414,8 +433,8 @@ export default function Home() {
           </div>
           <div className="animate-marquee flex gap-12 shrink-0 items-center pr-12" aria-hidden="true">
             {marqueeItems.map((item, idx) => (
-              <div key={`dup-${idx}`} className="flex items-center gap-3.5 text-white font-semibold tracking-wider uppercase select-none">
-                <span className="p-2.5 rounded-xl bg-gradient-to-br from-primary-green/25 to-primary-green/10 border border-primary-green/40 text-primary-green shadow-xs backdrop-blur-md">
+              <div key={`dup-${idx}`} className="flex items-center gap-3 text-white text-sm font-semibold tracking-wider uppercase select-none">
+                <span className="p-2 rounded-lg bg-gradient-to-br from-primary-green/25 to-primary-green/10 border border-primary-green/40 text-primary-green shadow-xs backdrop-blur-md">
                   {item.icon}
                 </span>
                 <span className="drop-shadow-sm">{item.title}</span>
@@ -428,7 +447,7 @@ export default function Home() {
 
       {/* 5. SERVICES (WHAT WE DO — FULL WIDTH WARM PARCHMENT PAPER SECTION) */}
       <section 
-        className="pt-4 pb-6 lg:pt-8 lg:pb-10 w-full relative overflow-hidden bg-cover bg-center bg-no-repeat border-y border-slate-200/60 isolate"
+        className="py-12 lg:py-16 w-full relative overflow-hidden bg-cover bg-center bg-no-repeat border-y border-slate-200/60 isolate"
         style={{ backgroundImage: "url('/images/paper-texture.png')" }}
       >
         <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -442,10 +461,10 @@ export default function Home() {
           </div>
 
           {/* Intro Content Above Services Grid — Scroll Gray-to-Navy Reveal */}
-          <div className="max-w-[1240px] xl:ml-32 mx-auto px-4 sm:px-8 pt-2 pb-6 text-left">
+          <div className="max-w-[1240px] xl:ml-32 mx-auto px-4 sm:px-8 pb-10 text-left">
             <ScrollTextReveal
               text="At Hanvrix, we help businesses across Salem and Tamil Nadu build a strong foundation with the right technology, smart software solutions, and effective digital marketing. From simplifying daily operations to reaching more customers, we help businesses work better and grow faster."
-              className="text-sm sm:text-base lg:text-[17px] leading-relaxed font-semibold max-w-4xl border-l-4 border-primary-green pl-4"
+              className="w-full text-xl sm:text-2xl lg:text-[26px] xl:text-[28px] leading-[1.45] font-semibold tracking-tight"
             />
           </div>
 
@@ -455,126 +474,143 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. FAQ ACCORDION SECTION */}
-      <section className="py-20 lg:py-28 bg-background border-t border-border-light/30">
+      {/* 6. INDUSTRIES WE SERVE SECTION */}
+      <section className="py-14 lg:py-20 bg-white">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 items-start">
-            {/* Left: Heading & Call */}
-            <FadeIn direction="left" className="lg:col-span-1 lg:sticky lg:top-24">
-              <div className="text-left">
-                <span className="inline-flex items-center gap-2 text-brand-primary font-bold uppercase tracking-[2px] text-xs mb-3">
-                  Our Solutions
+          <FadeIn direction="up">
+            <div className="text-left max-w-5xl mb-10 lg:mb-12">
+              <div className="mb-3">
+                <span className="inline-block text-xs sm:text-[13px] font-semibold text-primary-blue tracking-wide">
+                  Industries We Serve
                 </span>
-                <h2 className="text-3xl md:text-5xl font-black text-brand-secondary tracking-tighter leading-tight">
-                  Find answers to common questions
-                </h2>
-                
-                <div className="mt-8 pt-6 border-t border-border-light flex flex-wrap items-center gap-6">
-                  <a 
-                    href="tel:+918838213390" 
-                    className="inline-flex items-center gap-3 text-brand-secondary font-black text-xl hover:text-brand-primary transition-colors"
-                  >
-                    <span className="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary">
-                      <Phone className="w-5 h-5" />
-                    </span>
-                    <span>+91 8838213390</span>
-                  </a>
-
-                  <a 
-                    href="https://wa.me/918838213390" 
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1da851] text-white px-4 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all duration-300"
-                  >
-                    Chat on WhatsApp
-                  </a>
-                </div>
+                <div
+                  aria-hidden="true"
+                  className="h-[2.5px] w-24 rounded-full mt-1.5"
+                  style={{
+                    background: "linear-gradient(90deg, #15803D 0%, #16A34A 45%, transparent 100%)",
+                    boxShadow: "0 0 8px rgba(22, 163, 74, 0.28)",
+                  }}
+                />
               </div>
-            </FadeIn>
+              <h2 className="text-2xl sm:text-3xl lg:text-[38px] xl:text-[42px] font-normal text-[#0F2D5C] tracking-tight leading-[1.24]">
+                Empowering businesses across industries with website and software development &amp; digital marketing solutions
+              </h2>
+            </div>
+          </FadeIn>
 
-            {/* Right: Custom Accordion */}
-            <div className="lg:col-span-2 space-y-4">
-              {faqs.map((faq, index) => {
-                const isOpen = openFaq === index;
-                return (
-                  <FadeIn key={index} direction="up" delay={index * 0.08}>
-                    <div 
-                      className={`bg-white rounded-[20px] border border-border-light transition-all duration-300 ${
-                        isOpen ? "shadow-lg border-brand-primary" : "hover:border-brand-primary/50"
-                      }`}
-                    >
-                      <button
-                        onClick={() => setOpenFaq(isOpen ? null : index)}
-                        className="flex items-center justify-between w-full p-6 text-left font-bold text-brand-secondary text-lg cursor-pointer"
-                      >
-                        <span className="pr-4">{faq.q}</span>
-                        <ChevronDown className={`w-5 h-5 text-brand-primary transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : ""
-                        }`} />
-                      </button>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.25 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="p-6 pt-0 text-text-secondary text-[15px] leading-relaxed font-medium">
-                              {faq.a}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+          {/* Horizontal Hairline + 4-Column Editorial Grid */}
+          <div className="relative border-t border-slate-200/90 pt-8 lg:pt-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 text-left">
+              {[
+                {
+                  title: "Textiles & Apparel",
+                  icon: <Layers className="w-5 h-5 stroke-[1.7] text-primary-green shrink-0" />,
+                  desc: "Custom Textile ERP, yarn-to-fabric production tracking, loom monitoring, and digital solutions built for spinning, weaving, and dyeing units.",
+                },
+                {
+                  title: "Garments",
+                  icon: <Shirt className="w-5 h-5 stroke-[1.7] text-primary-green shrink-0" />,
+                  desc: "End-to-end garment manufacturing software covering cutting, stitching, finishing, order management, and real-time factory floor tracking.",
+                },
+                {
+                  title: "Startups & Small Businesses",
+                  icon: <Rocket className="w-5 h-5 stroke-[1.7] text-primary-green shrink-0" />,
+                  desc: "Helping startups and small businesses build strong online foundations with scalable websites, software, and growth-focused digital marketing.",
+                },
+                {
+                  title: "E-Commerce & Retail Brands",
+                  icon: <ShoppingCart className="w-5 h-5 stroke-[1.7] text-primary-green shrink-0" />,
+                  desc: "High-converting e-commerce websites, SEO, and paid marketing solutions designed to increase traffic, sales, and customer retention.",
+                },
+              ].map((item, idx) => (
+                <FadeIn key={idx} direction="up" delay={idx * 0.08}>
+                  <div className="relative">
+                    {/* Small Dot Seated on the Top Hairline */}
+                    <span
+                      aria-hidden="true"
+                      className="hidden lg:block absolute -top-[43px] left-0 w-1.5 h-1.5 rounded-full bg-[#0F2D5C]"
+                    />
+                    <div className="flex items-center gap-2.5 mb-3">
+                      {item.icon}
+                      <h3 className="text-xl sm:text-[21px] font-medium text-[#0F2D5C] leading-[1.3] tracking-tight">
+                        {item.title}
+                      </h3>
                     </div>
-                  </FadeIn>
-                );
-              })}
+                    <p className="text-xs sm:text-[13.5px] text-slate-500 leading-relaxed font-normal">
+                      {item.desc}
+                    </p>
+                  </div>
+                </FadeIn>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 8. CTA BANNER SECTION — Reduced Padding & Filled Background */}
-      <section className="py-10 lg:py-14 bg-[#090D16] relative overflow-hidden text-center border-t border-slate-800/60">
+      {/* 8. CTA BANNER SECTION */}
+      <section className="py-8 lg:py-10 bg-[#090D16] relative overflow-hidden text-center border-t border-slate-800/60">
         {/* Background Grid Pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-35 pointer-events-none"></div>
 
         {/* Ambient Glowing Orbs */}
         <div className="hero-orb-1 absolute -top-24 -left-24 w-80 h-80 bg-primary-green/20 blur-[100px] rounded-full pointer-events-none"></div>
         <div className="hero-orb-2 absolute -bottom-24 -right-24 w-80 h-80 bg-emerald-500/15 blur-[100px] rounded-full pointer-events-none"></div>
+
+        {/* Left Side Handwriting Accent */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:flex flex-col items-start absolute left-8 xl:left-16 top-1/2 -translate-y-1/2 -rotate-6 select-none pointer-events-none z-10 text-left"
+        >
+          <span className="font-handwriting text-xl xl:text-2xl text-white/85 leading-tight">
+            Better Websites,
+          </span>
+          <span className="font-handwriting text-xl xl:text-2xl text-primary-green leading-tight pl-3">
+            Strong Business.
+          </span>
+        </div>
+
+        {/* Left Side Handwriting Accent */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:flex flex-col items-start absolute left-8 xl:left-16 top-1/2 -translate-y-1/2 -rotate-6 select-none pointer-events-none z-10 text-left"
+        >
+          <span className="font-handwriting text-xl xl:text-2xl text-white/85 leading-tight">
+            Better Websites,
+          </span>
+          <span className="font-handwriting text-xl xl:text-2xl text-primary-green leading-tight pl-3">
+            Strong Business.
+          </span>
+        </div>
         
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 space-y-6">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 space-y-3">
           <FadeIn direction="up">
-            {/* Top Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-primary-green animate-pulse"></span>
-              <span className="text-gray-300 uppercase tracking-widest text-[11px] font-bold">24/7 Dedicated Technical Support</span>
-            </div>
+            {/* Top Eyebrow */}
+            <span className="inline-block text-xs font-semibold text-primary-green tracking-widest uppercase">
+              24/7 Dedicated Technical Support
+            </span>
           </FadeIn>
 
           <FadeIn direction="up" delay={0.1}>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-              Ready to Accelerate Your <span className="text-primary-green font-handwriting text-4xl sm:text-5xl lg:text-6xl font-normal">Digital Growth?</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-[1.15]">
+              <span className="font-black">Ready to Accelerate Your</span>{" "}
+              <span className="text-primary-green font-normal">Digital Growth?</span>
             </h2>
           </FadeIn>
 
           <FadeIn direction="up" delay={0.2}>
-            <p className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto font-medium">
+            <p className="text-gray-300 text-sm sm:text-base max-w-xl mx-auto font-normal leading-relaxed">
               Have a project in mind or need expert technical guidance? Our engineering support team is ready to assist you.
             </p>
           </FadeIn>
 
           <FadeIn direction="up" delay={0.3}>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1">
               <Link href="/contact">
-                <Button variant="white" showArrow={true} className="px-8 py-3.5 text-base font-bold rounded-xl shadow-lg">
+                <Button variant="white" showArrow={true} className="!h-[44px] !py-0.5 !pl-5 !pr-1 text-sm font-bold rounded-xl shadow-lg">
                   Contact Us Now
                 </Button>
               </Link>
-              <a href="tel:+918838213390" className="inline-flex items-center space-x-2.5 px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-base transition-all backdrop-blur-sm">
+              <a href="tel:+918838213390" className="inline-flex items-center space-x-2 h-[44px] px-5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm transition-all backdrop-blur-sm">
                 <Phone className="w-4 h-4 text-primary-green" />
                 <span>+91 88382 13390</span>
               </a>

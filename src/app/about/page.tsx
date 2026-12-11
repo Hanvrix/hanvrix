@@ -40,15 +40,13 @@ export default function AboutPage() {
       <BreadcrumbHeader title="About Hanvrix" pageName="About Us" />
 
       {/* 2. Philosophy Section */}
-      <Section light={true}>
+      <Section light={true} className="py-14 lg:py-20">
         <FadeIn>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-[1360px] mx-auto">
             
-            {/* Left Column: Image with Ambient Glow & Floating Badge */}
+            {/* Left Column: Crisp Editorial Image Frame */}
             <div className="lg:col-span-6 relative group">
-              <div className="absolute -inset-4 bg-primary-green/15 blur-3xl rounded-full opacity-70 group-hover:opacity-100 transition-opacity duration-700"></div>
-              
-              <div className="relative rounded-[2.5rem] overflow-hidden border-[8px] border-white shadow-2xl bg-white">
+              <div className="relative overflow-hidden bg-white shadow-sm">
                 <Image 
                   src="/images/about.png" 
                   alt="Hanvrix Software Engineering Philosophy" 
@@ -56,7 +54,8 @@ export default function AboutPage() {
                   height={600}
                   className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+                {/* Bottom-Right Solid Navy Accent Square */}
+                <div className="absolute bottom-0 right-0 w-10 h-12 sm:w-12 sm:h-14 bg-[#0F2D5C] pointer-events-none" />
               </div>
 
               {/* Floating Experience Badge Overlay */}
@@ -71,15 +70,15 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Right Column: Premium Typography & Value Points */}
-            <div className="lg:col-span-6 text-left space-y-6">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#DCFCE7] text-primary-green-dark font-bold text-xs uppercase tracking-wider">
-                GET TO KNOW US
+            {/* Right Column: Editorial Typography & Value Points */}
+            <div className="lg:col-span-6 text-left space-y-5">
+              <span className="inline-block text-xs font-semibold text-primary-green tracking-wide uppercase">
+                Get to Know Us
               </span>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F2D5C] tracking-tight leading-[1.15]">
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-black text-[#0F2D5C] tracking-tight leading-[1.15]">
                 Our Engineering{" "}
-                <span className="text-primary-green font-handwriting text-4xl sm:text-5xl lg:text-6xl font-normal inline-block">
+                <span className="font-normal text-primary-green">
                   Philosophy
                 </span>
               </h2>
@@ -122,15 +121,15 @@ export default function AboutPage() {
         </FadeIn>
 
         {/* 3. Mission, Vision, Values Cards — Compact & Sleek Height */}
-        <div className="mt-14">
-          <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#DCFCE7] text-primary-green-dark font-bold text-xs uppercase tracking-wider">
-              VISION &amp; VALUES
+        <div className="mt-16 pt-12 border-t border-slate-200/80 max-w-[1360px] mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+            <span className="inline-block text-xs font-semibold text-primary-green tracking-wide uppercase">
+              Vision &amp; Values
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0F2D5C] tracking-tight">
-              Our Core Purpose &amp; <span className="text-primary-green font-handwriting text-3xl sm:text-4xl lg:text-5xl font-normal inline-block">Principles</span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0F2D5C] tracking-tight leading-[1.2]">
+              Our Core Purpose &amp; <span className="font-normal text-primary-green">Principles</span>
             </h2>
-            <p className="text-slate-600 font-medium text-sm sm:text-base">
+            <p className="text-slate-600 font-normal text-sm sm:text-base leading-relaxed">
               The core principles that drive our engineering excellence, culture, and long-term client partnerships.
             </p>
           </div>
@@ -172,12 +171,12 @@ export default function AboutPage() {
             
             {/* Left Column: Heading & Dark Hero Banner */}
             <div className="lg:col-span-6 flex flex-col text-left space-y-4">
-              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#DCFCE7] text-primary-green-dark font-bold text-xs uppercase tracking-wider w-fit">
-                WHY CHOOSE US
+              <span className="inline-block text-xs font-semibold text-primary-green tracking-wide uppercase w-fit">
+                Why Choose Us
               </span>
 
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0F2D5C] tracking-tight leading-[1.2]">
-                A Technology Partner <span className="text-primary-green font-handwriting text-3xl sm:text-4xl lg:text-5xl font-normal inline-block">You Can Trust</span>
+                A Technology Partner <span className="font-normal text-primary-green">You Can Trust</span>
               </h2>
 
               <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">

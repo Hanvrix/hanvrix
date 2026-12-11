@@ -137,15 +137,15 @@ export default function ServicesPage() {
       <WhyHanvrixBanner />
 
       {/* 3. Additional Specialized Services List */}
-      <Section light={true} className="py-6 md:py-10">
-        <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#DCFCE7] text-primary-green-dark font-bold text-xs uppercase tracking-wider">
-            MORE CAPABILITIES
+      <Section light={true} className="py-12 md:py-16">
+        <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+          <span className="inline-block text-xs font-semibold text-primary-green tracking-wide uppercase">
+            More Capabilities
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#0F2D5C] tracking-tight">
-            Specialized Tech &amp; <span className="text-primary-green font-handwriting text-4xl sm:text-5xl font-normal inline-block">Growth Services</span>
+          <h2 className="text-3xl sm:text-4xl font-black text-[#0F2D5C] tracking-tight leading-[1.2]">
+            Specialized Tech &amp; <span className="font-normal text-primary-green">Growth Services</span>
           </h2>
-          <p className="text-slate-600 font-medium text-base">
+          <p className="text-slate-600 font-normal text-sm sm:text-base leading-relaxed">
             End-to-end digital expertise tailored to empower your business operations.
           </p>
         </div>
@@ -157,8 +157,8 @@ export default function ServicesPage() {
               <FadeIn key={idx} delay={idx * 0.04}>
                 <div className="group p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-lg hover:border-primary-green/40 transition-all duration-300 flex items-center gap-5 text-left">
                   {/* Left SVG Icon Box */}
-                  <div className="w-14 h-14 rounded-2xl bg-[#0F2D5C]/10 border border-[#0F2D5C]/30 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 group-hover:bg-[#0F2D5C] group-hover:border-[#0F2D5C] transition-all duration-300">
-                    <IconComp className="w-7 h-7 stroke-[1.8] text-primary-green group-hover:text-white transition-colors duration-300" />
+                  <div className="w-12 h-12 rounded-xl bg-[#0F2D5C]/10 border border-[#0F2D5C]/30 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 group-hover:bg-[#0F2D5C] group-hover:border-[#0F2D5C] transition-all duration-300">
+                    <IconComp className="w-5 h-5 stroke-[1.6] text-primary-green group-hover:text-white transition-colors duration-300" />
                   </div>
 
                   {/* Right Content */}
