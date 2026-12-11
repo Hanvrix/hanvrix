@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FadeIn } from "./FadeIn";
 import { EmbeddedNav } from "@/components/HeroNav";
+import HeroGridBg from "@/components/ui/HeroGridBg";
 
 interface BreadcrumbHeaderProps {
   title: string;
@@ -15,19 +16,9 @@ interface BreadcrumbHeaderProps {
 
 export default function BreadcrumbHeader({ title, pageName, parentLink }: BreadcrumbHeaderProps) {
   return (
-    <section 
-      className="relative w-full pb-10 md:pb-14 overflow-hidden bg-[#0B0F17] bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: "url('/images/heroBG.png')" }}
-    >
-      {/* Dark Overlay for contrast & legibility */}
-      <div className="absolute inset-0 bg-black/50 pointer-events-none"></div>
-
-      {/* Ambient background glows + animated tech grid */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="hero-grid-bg absolute inset-0"></div>
-        <div className="hero-orb-1 absolute -top-32 -right-32 w-[600px] h-[600px] bg-primary-green/15 blur-[150px] rounded-full"></div>
-        <div className="hero-orb-2 absolute bottom-0 left-0 w-[350px] h-[350px] bg-emerald-500/10 blur-[120px] rounded-full"></div>
-      </div>
+    <section className="relative w-full pb-10 md:pb-14 overflow-hidden bg-[#060807]">
+      {/* Separate Vertical-Rectangle Grid & Organic Fade Background — same as Home Hero */}
+      <HeroGridBg />
 
       {/* Embedded nav — same as homepage */}
       <EmbeddedNav />

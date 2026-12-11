@@ -556,28 +556,15 @@ export default function Home() {
         <div className="hero-orb-1 absolute -top-24 -left-24 w-80 h-80 bg-primary-green/20 blur-[100px] rounded-full pointer-events-none"></div>
         <div className="hero-orb-2 absolute -bottom-24 -right-24 w-80 h-80 bg-emerald-500/15 blur-[100px] rounded-full pointer-events-none"></div>
 
-        {/* Left Side Handwriting Accent */}
+        {/* Left Side Editorial Accent */}
         <div
           aria-hidden="true"
           className="hidden lg:flex flex-col items-start absolute left-8 xl:left-16 top-1/2 -translate-y-1/2 -rotate-6 select-none pointer-events-none z-10 text-left"
         >
-          <span className="font-handwriting text-xl xl:text-2xl text-white/85 leading-tight">
+          <span className="font-serif italic text-xl xl:text-2xl text-white/85 leading-tight">
             Better Websites,
           </span>
-          <span className="font-handwriting text-xl xl:text-2xl text-primary-green leading-tight pl-3">
-            Strong Business.
-          </span>
-        </div>
-
-        {/* Left Side Handwriting Accent */}
-        <div
-          aria-hidden="true"
-          className="hidden lg:flex flex-col items-start absolute left-8 xl:left-16 top-1/2 -translate-y-1/2 -rotate-6 select-none pointer-events-none z-10 text-left"
-        >
-          <span className="font-handwriting text-xl xl:text-2xl text-white/85 leading-tight">
-            Better Websites,
-          </span>
-          <span className="font-handwriting text-xl xl:text-2xl text-primary-green leading-tight pl-3">
+          <span className="font-serif italic text-xl xl:text-2xl text-primary-green leading-tight pl-3">
             Strong Business.
           </span>
         </div>
