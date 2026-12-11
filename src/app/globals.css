@@ -99,14 +99,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Global Heading Styles matching Akodefy.com style */
+/* Global Heading Styles matching Industries We Serve editorial set */
 h1, h2, h3 {
   font-family: var(--font-serif);
 }
-h4, h5 {
-  font-family: var(--font-display);
-}
-h6 {
+h4, h5, h6 {
   font-family: var(--font-sans);
 }
 

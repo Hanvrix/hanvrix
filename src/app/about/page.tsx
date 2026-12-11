@@ -1,7 +1,7 @@
 import Section, { SectionHeader } from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
 import {
-  Target, Eye, Shield, Users2, CheckCircle2, ArrowRight
+  Target, Eye, Shield, Users2, CheckCircle2, ArrowRight, Layers, TrendingUp
 } from "lucide-react";
 import Image from "next/image";
 import { FadeIn } from "@/components/ui/FadeIn";
@@ -9,6 +9,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import BreadcrumbHeader from "@/components/ui/BreadcrumbHeader";
+import ParallaxAboutImage from "@/components/ui/ParallaxAboutImage";
+import AboutValuesCards from "@/components/ui/AboutValuesCards";
+import WhyPartnerSection from "@/components/ui/WhyPartnerSection";
 
 export const metadata: Metadata = {
   title: "About Hanvrix | Top IT Company in Salem & Software Experts",
@@ -40,213 +43,167 @@ export default function AboutPage() {
       <BreadcrumbHeader title="About Hanvrix" pageName="About Us" />
 
       {/* 2. Philosophy Section */}
-      <Section light={true} className="py-14 lg:py-20">
+      <Section light={true} className="!pt-6 md:!pt-8 lg:!pt-10 pb-12 lg:pb-16">
         <FadeIn>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-[1360px] mx-auto">
-            
-            {/* Left Column: Crisp Editorial Image Frame */}
-            <div className="lg:col-span-6 relative group">
-              <div className="relative overflow-hidden bg-white shadow-sm">
-                <Image 
-                  src="/images/about.png" 
-                  alt="Hanvrix Software Engineering Philosophy" 
-                  width={800}
-                  height={600}
-                  className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+          <div className="max-w-[1360px] mx-auto space-y-5 lg:space-y-6">
+            {/* Full-Width Top Heading */}
+            <div className="w-full text-left space-y-2.5">
+              <div>
+                <span className="inline-block text-xs sm:text-sm font-semibold text-primary-green tracking-wide">
+                  About <span className="text-[#0F2D5C]">Hanvrix<span className="text-primary-green">.</span></span>
+                </span>
+                <div
+                  aria-hidden="true"
+                  className="h-[2.5px] w-24 rounded-full mt-1.5"
+                  style={{
+                    background: "linear-gradient(90deg, #15803D 0%, #16A34A 45%, transparent 100%)",
+                    boxShadow: "0 0 8px rgba(22, 163, 74, 0.28)",
+                  }}
                 />
-                {/* Bottom-Right Solid Navy Accent Square */}
-                <div className="absolute bottom-0 right-0 w-10 h-12 sm:w-12 sm:h-14 bg-[#0F2D5C] pointer-events-none" />
               </div>
 
-              {/* Floating Experience Badge Overlay */}
-              <div className="absolute -bottom-6 -left-4 sm:bottom-6 sm:left-6 bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xl flex items-center gap-4 z-20">
-                <div className="w-12 h-12 rounded-xl bg-primary-green/15 text-primary-green flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-7 h-7 text-primary-green" />
-                </div>
-                <div>
-                  <div className="text-lg sm:text-xl font-black text-[#0F2D5C]">100+ Enterprise</div>
-                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">Solutions Delivered</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Editorial Typography & Value Points */}
-            <div className="lg:col-span-6 text-left space-y-5">
-              <span className="inline-block text-xs font-semibold text-primary-green tracking-wide uppercase">
-                Get to Know Us
-              </span>
-
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-black text-[#0F2D5C] tracking-tight leading-[1.15]">
-                Our Engineering{" "}
+              <h2 className="w-full text-3xl sm:text-5xl lg:text-[60px] font-black text-[#0F2D5C] tracking-tight leading-[1.12]">
+                Crafting digital futures,{" "}
                 <span className="font-normal text-primary-green">
-                  Philosophy
+                  one project at a time.
                 </span>
               </h2>
+            </div>
 
-              <p className="text-slate-600 text-base sm:text-lg font-medium leading-relaxed">
-                We simplify complex business challenges through smart technology, creative thinking, and reliable software architecture that provides the foundations required to lead your industry in a digital-first economy.
-              </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-              {/* Checkmark Highlights */}
-              <div className="space-y-3.5 pt-2">
-                {[
-                  "Architected for High Scalability & Zero Overhead",
-                  "ROI-Driven Software Solutions Tailored to Your Growth",
-                  "ISO-Standard Security & Long-Term System Reliability"
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-3">
-                    <div className="w-6 h-6 rounded-full bg-primary-green/15 text-primary-green flex items-center justify-center shrink-0">
-                      <CheckCircle2 className="w-4 h-4 text-primary-green" />
+              {/* Left Column: Editorial Typography & Value Points */}
+              <div className="lg:col-span-7 text-left space-y-4">
+                <p className="text-slate-600 text-[15px] sm:text-base font-normal leading-relaxed">
+                  Hanvrix is a company based in Salem, Tamil Nadu, India, started with a vision to make business easier. We believe every business deserves the right support and solutions to grow.
+                </p>
+                <p className="text-slate-600 text-[15px] sm:text-base font-normal leading-relaxed">
+                  We provide websites, software, business management solutions, and digital marketing to help businesses manage their work better, save time, and reach more customers.
+                </p>
+                <p className="text-slate-600 text-[15px] sm:text-base font-normal leading-relaxed">
+                  Our goal is to understand business needs, create meaningful solutions, and build long-term relationships. We aim to become a trusted global company that helps businesses move forward.
+                </p>
+
+                {/* Key Highlights */}
+                <div className="space-y-3.5 pt-2">
+                  {[
+                    {
+                      text: "Solutions Designed Around Your Business Needs",
+                      icon: <Target className="w-4 h-4 stroke-[1.8] text-primary-green" />,
+                    },
+                    {
+                      text: "Simple Solutions for Better Business Management",
+                      icon: <Layers className="w-4 h-4 stroke-[1.8] text-primary-green" />,
+                    },
+                    {
+                      text: "Helping Businesses Save Time and Grow Better",
+                      icon: <TrendingUp className="w-4 h-4 stroke-[1.8] text-primary-green" />,
+                    },
+                  ].map((item, idx) => (
+                    <div key={idx} className="flex items-center gap-3">
+                      <div className="w-7 h-7 rounded-lg bg-primary-green/10 border border-primary-green/20 flex items-center justify-center shrink-0">
+                        {item.icon}
+                      </div>
+                      <span className="text-slate-700 font-bold text-sm sm:text-base">{item.text}</span>
                     </div>
-                    <span className="text-slate-700 font-bold text-sm sm:text-base">{item}</span>
-                  </div>
-                ))}
+                  ))}
+                </div>
+
+                {/* Editorial Core Pillars Strip */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 mt-2 border-t border-slate-200/80">
+                  {[
+                    { num: "01", label: "Business Focused" },
+                    { num: "02", label: "Practical Solutions" },
+                    { num: "03", label: "Growth Driven" },
+                  ].map((item) => (
+                    <div
+                      key={item.num}
+                      className="group flex items-start gap-2.5 border-l-2 border-primary-green/40 hover:border-primary-green pl-3 py-1 transition-colors duration-300 cursor-default"
+                    >
+                      <span className="text-[11px] font-bold text-primary-green tracking-wider mt-0.5">
+                        {item.num}
+                      </span>
+                      <span className="text-xs sm:text-[13px] font-bold text-[#0F2D5C] leading-snug group-hover:text-primary-green transition-colors duration-300">
+                        {item.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              {/* Pill Tags */}
-              <div className="flex flex-wrap gap-3 pt-3">
-                {["Elite Software Architects", "Scalable Systems", "ROI Driven"].map(tag => (
-                  <span 
-                    key={tag} 
-                    className="px-5 py-2 rounded-full bg-slate-100 border border-slate-200 text-[#0F2D5C] font-extrabold text-xs sm:text-sm tracking-tight hover:bg-primary-green hover:text-white hover:border-primary-green hover:-translate-y-0.5 transition-all duration-300 shadow-2xs cursor-default"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              {/* Right Column: Compact Editorial Image with Floating Quote */}
+              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                <ParallaxAboutImage />
               </div>
 
             </div>
-
           </div>
         </FadeIn>
 
-        {/* 3. Mission, Vision, Values Cards — Compact & Sleek Height */}
-        <div className="mt-16 pt-12 border-t border-slate-200/80 max-w-[1360px] mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-            <span className="inline-block text-xs font-semibold text-primary-green tracking-wide uppercase">
-              Vision &amp; Values
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0F2D5C] tracking-tight leading-[1.2]">
-              Our Core Purpose &amp; <span className="font-normal text-primary-green">Principles</span>
-            </h2>
-            <p className="text-slate-600 font-normal text-sm sm:text-base leading-relaxed">
-              The core principles that drive our engineering excellence, culture, and long-term client partnerships.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {aboutCards.map((card, index) => {
-              const Icon = card.icon;
-              return (
-                <div key={index} className="group p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-lg hover:border-primary-green/40 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden text-left flex flex-col justify-between">
-                  <div className="absolute top-0 right-0 w-20 h-20 bg-primary-green/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-700 pointer-events-none"></div>
-                  
-                  <div>
-                    <div className="w-12 h-12 rounded-xl bg-primary-green/10 border border-primary-green/20 text-primary-green flex items-center justify-center mb-4 group-hover:bg-primary-green group-hover:text-white transition-all duration-300 shadow-2xs">
-                      <Icon className="h-6 w-6 stroke-[1.8]" />
-                    </div>
-
-                    <h3 className="text-xl font-black text-[#0F2D5C] tracking-tight mb-2 group-hover:text-primary-green transition-colors">
-                      {card.title}
-                    </h3>
-
-                    <p className="text-slate-600 font-medium text-sm leading-relaxed">
-                      {card.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-extrabold text-primary-green uppercase tracking-wider">
-                    <span>Hanvrix Standard</span>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-primary-green" />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        {/* 3. Mission, Vision, Values — Architectural Scroll-Driven Grid */}
+        <div className="mt-14 max-w-[1360px] mx-auto">
+          <AboutValuesCards />
         </div>
 
-        {/* 4. Why Partners Choose Hanvrix — Compact & Balanced Height */}
-        <div className="mt-14 pt-10 border-t border-slate-200/80">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            
-            {/* Left Column: Heading & Dark Hero Banner */}
-            <div className="lg:col-span-6 flex flex-col text-left space-y-4">
-              <span className="inline-block text-xs font-semibold text-primary-green tracking-wide uppercase w-fit">
-                Why Choose Us
-              </span>
+        {/* 4. Why Partner With Us — Sticky Left + 6 Scrolling Editorial Items */}
+        <WhyPartnerSection />
 
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0F2D5C] tracking-tight leading-[1.2]">
-                A Technology Partner <span className="font-normal text-primary-green">You Can Trust</span>
+        {/* 5. What We Do — Hairline 3-Column Editorial Section */}
+        <div className="mt-16 lg:mt-20 pt-6 max-w-[1360px] mx-auto">
+          <FadeIn direction="up">
+            <div className="text-left max-w-5xl mb-10 lg:mb-12">
+              <div className="mb-3">
+                <span className="inline-block text-xs sm:text-[13px] font-semibold text-primary-green tracking-wide">
+                  What We Do
+                </span>
+                <div
+                  aria-hidden="true"
+                  className="h-[2.5px] w-24 rounded-full mt-1.5"
+                  style={{
+                    background: "linear-gradient(90deg, #15803D 0%, #16A34A 45%, transparent 100%)",
+                    boxShadow: "0 0 8px rgba(22, 163, 74, 0.28)",
+                  }}
+                />
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-[38px] xl:text-[42px] font-normal text-[#0F2D5C] tracking-tight leading-[1.24]">
+                We help businesses work better, reach more customers, and grow with confidence.
               </h2>
+            </div>
+          </FadeIn>
 
-              <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
-                We combine innovation, technical expertise, and strategic thinking to deliver high-quality digital solutions tailored to your unique business needs.
-              </p>
-
-              {/* Dark Hero Accent Card */}
-              <div className="bg-gradient-to-br from-[#090D16] to-[#0F172A] text-white rounded-2xl p-6 sm:p-7 border border-slate-800/80 relative overflow-hidden shadow-xl mt-2">
-                <div className="absolute top-0 right-0 w-36 h-36 bg-primary-green/15 blur-[50px] rounded-full pointer-events-none"></div>
-
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="w-8 h-8 rounded-lg bg-primary-green/20 text-primary-green flex items-center justify-center border border-primary-green/40">
-                    <CheckCircle2 className="h-4 w-4" />
+          <div className="relative border-t border-slate-200/90 pt-8 lg:pt-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 text-left">
+              {[
+                {
+                  title: "01. Build websites & business solutions",
+                  desc: "We create professional websites, applications, and business software that make everyday work easier and help businesses serve their customers better.",
+                },
+                {
+                  title: "02. Simplify business operations & management",
+                  desc: "From managing daily activities to handling sales, stock, and other business needs, we provide simple solutions that help businesses stay organised and save time.",
+                },
+                {
+                  title: "03. Help businesses grow online",
+                  desc: "Through digital marketing, social media, and online strategies, we help businesses build their presence, connect with more customers, and discover new opportunities.",
+                },
+              ].map((item, idx) => (
+                <FadeIn key={idx} direction="up" delay={idx * 0.08}>
+                  <div className="relative">
+                    {/* Small Dot Seated on the Top Hairline */}
+                    <span
+                      aria-hidden="true"
+                      className="hidden md:block absolute -top-[35px] lg:-top-[43px] left-0 w-1.5 h-1.5 rounded-full bg-[#0F2D5C]"
+                    />
+                    <h3 className="text-xl sm:text-[22px] font-medium text-[#0F2D5C] leading-[1.3] tracking-tight mb-3">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13.5px] text-slate-500 leading-relaxed font-normal">
+                      {item.desc}
+                    </p>
                   </div>
-                  <span className="text-xl font-black tracking-tight text-white">Hanvrix<span className="text-primary-green">.</span></span>
-                </div>
-
-                <h3 className="text-xl sm:text-2xl font-black text-white mb-2 leading-snug tracking-tight">
-                  Smart Technology Solutions For Modern Businesses
-                </h3>
-
-                <p className="text-slate-300 leading-relaxed font-medium text-sm mb-4">
-                  Our focus is on performance, reliability, and long-term value for our clients. We build tactical advantages for ambitious enterprises.
-                </p>
-
-                <div className="w-16 h-1 bg-primary-green rounded-full"></div>
-              </div>
+                </FadeIn>
+              ))}
             </div>
-
-            {/* Right Column: Feature Cards & Metrics Banner */}
-            <div className="lg:col-span-6 space-y-4 text-left">
-              
-              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md transition-all duration-300 flex items-start gap-4 group">
-                <div className="w-12 h-12 rounded-xl bg-primary-green/10 border border-primary-green/30 text-primary-green flex items-center justify-center shrink-0 group-hover:bg-primary-green group-hover:text-white transition-all duration-300">
-                  <Target className="w-6 h-6 stroke-[1.8]" />
-                </div>
-                <div>
-                  <h4 className="text-lg font-black text-[#0F2D5C] mb-1 tracking-tight">Technical Strategy</h4>
-                  <p className="text-slate-600 leading-relaxed font-medium text-sm">
-                    Our strategic approach focuses on understanding core business needs and delivering clean, efficient software architectures that scale effortlessly.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md transition-all duration-300 flex items-start gap-4 group">
-                <div className="w-12 h-12 rounded-xl bg-primary-green/10 border border-primary-green/30 text-primary-green flex items-center justify-center shrink-0 group-hover:bg-primary-green group-hover:text-white transition-all duration-300">
-                  <Users2 className="w-6 h-6 stroke-[1.8]" />
-                </div>
-                <div>
-                  <h4 className="text-lg font-black text-[#0F2D5C] mb-1 tracking-tight">Global Client Base</h4>
-                  <p className="text-slate-600 leading-relaxed font-medium text-sm">
-                    We deliver enterprise technology solutions that create meaningful impact, ROI, and long-term value for clients across multiple industries.
-                  </p>
-                </div>
-              </div>
-
-              {/* Stats Card */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-primary-green text-white shadow-lg shadow-primary-green/20 grid grid-cols-2 gap-4 items-center text-center">
-                <div>
-                  <div className="text-3xl sm:text-4xl font-black mb-0.5">100%</div>
-                  <div className="font-extrabold text-[11px] uppercase tracking-widest text-white/90">Project Success</div>
-                </div>
-                <div className="border-l border-white/30 pl-4">
-                  <div className="text-3xl sm:text-4xl font-black mb-0.5">24/7</div>
-                  <div className="font-extrabold text-[11px] uppercase tracking-widest text-white/90">Expert Support</div>
-                </div>
-              </div>
-
-            </div>
-            
           </div>
         </div>
       </Section>
