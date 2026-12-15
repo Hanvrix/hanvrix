@@ -50,11 +50,14 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="w-full bg-white rounded-[24px] p-2 md:p-10 border border-border-light shadow-xl">
-      <div className="mb-4 border-b border-border-light/50 pb-6">
-        <h2 className="text-2xl font-black text-brand-secondary tracking-tight mb-2 ">Send us a message</h2>
-        <p className="text-text-secondary font-semibold text-[14px]">
-          We&apos;ll get back to you within 24 hours.
+    <div className="w-full bg-white rounded-2xl p-6 sm:p-10 border border-slate-200/80 shadow-[0_24px_60px_-20px_rgba(15,45,92,0.16)]">
+      <div className="mb-6 pb-5 border-b border-slate-200/70 text-left">
+        <h2 className="text-[clamp(1.625rem,1.3rem+1vw,2.125rem)] text-[#0F2D5C] tracking-[-0.025em] leading-tight">
+          <span className="font-light">Send us</span>{" "}
+          <span className="font-bold text-primary-green">a message</span>
+        </h2>
+        <p className="mt-1.5 text-slate-500 font-normal text-sm">
+          Fields marked <span className="text-red-500">*</span> are required.
         </p>
       </div>
 
@@ -128,19 +131,19 @@ const ContactForm = () => {
           />
         </div>
 
-        <div>
-          <Button 
-            type="submit" 
-            disabled={isSubmitting} 
-            variant="primary" 
-            showArrow={true}
-            className="w-full justify-center h-[52px]"
-          >
-            {isSubmitting ? "Sending Message..." : "Submit Message"}
-          </Button>
-          <p className="text-center text-[11px] text-gray-400 mt-4 font-semibold">
-            By submitting, you agree to our Privacy Policy and Terms of Service.
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <p className="m-0 text-xs sm:text-sm text-slate-500 font-normal">
+            We reply within one business day.
           </p>
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            variant="primary"
+            showArrow={true}
+            className="px-7 !h-[46px]"
+          >
+            {isSubmitting ? "Sending Message..." : "Send Message"}
+          </Button>
         </div>
 
         {status === "success" && (

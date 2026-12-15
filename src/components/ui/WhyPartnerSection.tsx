@@ -70,8 +70,9 @@ export default function WhyPartnerSection() {
             />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#0F2D5C] tracking-tight leading-[1.22]">
-            At Hanvrix, we bring ideas and solutions together to make everyday business easier, help businesses reach more customers, and create better opportunities for growth.
+          <h2 className="text-[clamp(1.75rem,1.25rem+1.6vw,2.5rem)] font-light text-[#0F2D5C] tracking-[-0.02em] leading-[1.16]">
+            At Hanvrix, we bring ideas and solutions together to make everyday business easier,{" "}
+            <span className="font-bold">help businesses reach more customers, and create better opportunities for growth.</span>
           </h2>
         </div>
 

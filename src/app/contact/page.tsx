@@ -1,170 +1,227 @@
-import Section, { SectionHeader } from "@/components/ui/Section";
 import ContactForm from "@/components/ContactForm";
-import Card from "@/components/ui/Card";
-import { Mail, Phone, MapPin, ArrowRight, Navigation } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Navigation } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Metadata } from "next";
 import BreadcrumbHeader from "@/components/ui/BreadcrumbHeader";
 
 export const metadata: Metadata = {
   title: "Contact Hanvrix | Best Software Company in Salem for IT Support",
-  description: "Get in touch with Hanvrix, the top software company in Salem. Contact us for Salem IT services, Textile software development, and SaaS solutions.",
+  description:
+    "Get in touch with Hanvrix, the top software company in Salem. Contact us for Salem IT services, Textile software development, and SaaS solutions.",
 };
 
 export default function ContactPage() {
-  const contactInfo = [
+  const nextSteps = [
     {
-      title: "Direct Phone Call",
-      description: "Speak directly with our software & sales team in Salem",
-      value: "+91 8838213390",
-      href: "tel:+918838213390",
-      isPhone: true,
+      num: "01",
+      title: "We review your message",
+      desc: "Our engineering team reads your requirements and checks the right technical approach.",
     },
     {
-      title: "Sales & Inquiries",
-      description: "Talk to our sales team about Hanvrix for your business",
-      email: "hanvrix@gmail.com",
+      num: "02",
+      title: "30-minute discovery call",
+      desc: "A specialist walks through your daily workflow, goals, and recommended solution.",
     },
     {
-      title: "Support & Help",
-      description: "Get technical support with your existing Hanvrix products",
-      email: "hanvrix@gmail.com",
-    },
-    {
-      title: "Partnerships",
-      description: "Interested in business or agency partnership with Hanvrix?",
-      email: "hanvrix@gmail.com",
+      num: "03",
+      title: "Clear roadmap & quote",
+      desc: "You receive a transparent scope, timeline, and estimate with zero obligation.",
     },
   ];
 
   return (
-    <div className="bg-background min-h-screen">
-      {/* 1. Breadcrumb Header */}
-      <BreadcrumbHeader title="Contact Our Salem Experts" pageName="Contact" />
+    <div className="bg-white min-h-screen">
+      {/* 1. Dark Hero Header */}
+      <BreadcrumbHeader title="Contact Us" pageName="Contact" />
 
-      {/* 2. Form & Contacts Grid */}
-      <Section light={true} className="!py-8 md:!py-12">
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 xl:gap-12 items-start">
+      {/* Dark Extension Band so the Form Card Straddles Cleanly */}
+      <div aria-hidden="true" className="bg-[#060807] h-16 md:h-20 w-full" />
 
-          {/* Left Side: Info & Cards */}
-          <FadeIn direction="left">
-            <div className="flex flex-col text-left">
-              <span className="inline-flex items-center gap-2 text-brand-primary font-bold  tracking-[2px] text-xs mb-3">
-                Get In Touch
-              </span>
-              <h2 className="text-3xl md:text-5xl font-black text-brand-secondary tracking-tighter mb-6 leading-tight ">
-                Connect With Our Team
-              </h2>
-              <p className="text-lg text-text-secondary leading-relaxed font-medium mb-6">
-                We bridge the gap between technical features and business value. Every project is an ROI-driven infrastructure that is built to last.
-              </p>
+      {/* 2. Straddling Form Card + Direct Contact & Next Steps */}
+      <section className="relative z-20 -mt-16 md:-mt-20 pb-14 lg:pb-20">
+        <div className="max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            {/* Left Column: Straddling Contact Form */}
+            <div className="lg:col-span-7">
+              <FadeIn direction="up">
+                <ContactForm />
+              </FadeIn>
+            </div>
 
-              <div className="grid grid-cols-1 gap-6">
-                {contactInfo.map((info, i) => (
-                  <Card key={i} className="group !px-6 py-4 border-y-0 border-r-0 border-l-4 border-brand-primary bg-white hover:shadow-2xl hover:shadow-brand-primary/10 transition-all duration-500 relative text-left">
-                    <div className="flex items-center justify-between mb-2">
-                       <h3 className="text-xl font-black text-brand-secondary tracking-tight leading-none ">{info.title}</h3>
-                       <div className="w-10 h-10 rounded-xl bg-brand-primary/10 flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all">
-                          {info.isPhone ? <Phone className="w-5 h-5" /> : <Mail className="w-5 h-5" />}
-                       </div>
+            {/* Right Column: Direct Contact Info + What Happens Next */}
+            <div className="lg:col-span-5 lg:pt-24 space-y-10 text-left">
+              {/* Direct Contact Rows */}
+              <FadeIn direction="up" delay={0.08}>
+                <ul className="space-y-6">
+                  <li className="flex items-center gap-4">
+                    <span className="w-11 h-11 rounded-xl bg-[#DCFCE7]/80 text-primary-green flex items-center justify-center shrink-0">
+                      <Phone className="w-5 h-5 stroke-[1.8]" />
+                    </span>
+                    <div>
+                      <span className="block text-xs sm:text-[13px] text-slate-500">
+                        Call our Salem office
+                      </span>
+                      <a
+                        href="tel:+918838213390"
+                        className="text-lg sm:text-xl font-bold text-[#0F2D5C] hover:text-primary-green transition-colors tabular-nums"
+                      >
+                        +91 88382 13390
+                      </a>
                     </div>
-                    <p className="text-text-secondary font-semibold text-[15px] mb-2 leading-relaxed">{info.description}</p>
-                    <a 
-                      href={info.href || `mailto:${info.email}`} 
-                      className="inline-flex items-center text-brand-secondary font-black text-[15px] hover:text-brand-primary transition-colors group"
-                    >
-                      {info.value || info.email}
-                      <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:-rotate-45 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  </Card>
-                ))}
-              </div>
-              
-              <div className="p-6 bg-bg-dark rounded-[20px] text-white mt-8 border border-white/5 relative overflow-hidden group flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                 <div className="absolute top-0 right-0 w-24 h-24 bg-brand-primary/10 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-700"></div>
-                 <div>
-                   <div className="flex items-center space-x-4 mb-3 relative z-10">
-                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
-                      <span className="text-xs font-bold tracking-widest text-gray-400">Instant Response</span>
-                   </div>
-                   <p className="text-xl font-bold tracking-tight relative z-10">Average response: Under 4 hours</p>
-                 </div>
-                 <a 
-                   href="https://wa.me/918838213390"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1da851] text-white px-5 py-3 rounded-xl font-bold transition-all relative z-10 shadow-lg shrink-0"
-                 >
-                   Chat on WhatsApp
-                 </a>
-              </div>
-            </div>
-          </FadeIn>
+                  </li>
 
-          {/* Right Side: Contact Form */}
-          <FadeIn direction="right" delay={0.2}>
-            <div className="relative">
-               <ContactForm />
-            </div>
-          </FadeIn>
+                  <li className="flex items-center gap-4">
+                    <span className="w-11 h-11 rounded-xl bg-[#DCFCE7]/80 text-primary-green flex items-center justify-center shrink-0">
+                      <Mail className="w-5 h-5 stroke-[1.8]" />
+                    </span>
+                    <div>
+                      <span className="block text-xs sm:text-[13px] text-slate-500">
+                        Write to our team
+                      </span>
+                      <a
+                        href="mailto:hanvrix@gmail.com"
+                        className="text-lg sm:text-xl font-bold text-[#0F2D5C] hover:text-primary-green transition-colors break-all"
+                      >
+                        hanvrix@gmail.com
+                      </a>
+                    </div>
+                  </li>
 
-        </div>
-      </Section>
+                  <li className="flex items-center gap-4">
+                    <span className="w-11 h-11 rounded-xl bg-[#DCFCE7]/80 text-primary-green flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5 stroke-[1.8]" />
+                    </span>
+                    <div>
+                      <span className="block text-xs sm:text-[13px] text-slate-500">
+                        Office location
+                      </span>
+                      <span className="text-lg sm:text-xl font-bold text-[#0F2D5C]">
+                        Salem, Tamil Nadu, India
+                      </span>
+                    </div>
+                  </li>
+                </ul>
+              </FadeIn>
 
-      {/* 3. Interactive Location & Google Map Section */}
-      <Section light={false} className="bg-slate-900 text-white !py-12 md:!py-16 relative overflow-hidden">
-        <div className="max-w-[1400px] mx-auto">
-          <SectionHeader
-            title="Visit Our Office in Salem"
-            subtitle="Headquartered in Salem, Tamil Nadu, India. Delivering world-class software solutions globally."
-            theme="dark"
-          />
+              {/* What Happens Next Timeline */}
+              <FadeIn direction="up" delay={0.14}>
+                <div className="pt-8 border-t border-slate-200">
+                  <span className="block font-mono text-xs font-semibold text-primary-green tracking-wider uppercase mb-5">
+                    What happens next
+                  </span>
 
-          <FadeIn direction="up" delay={0.2}>
-            <div className="relative rounded-[24px] overflow-hidden border border-white/10 shadow-2xl bg-slate-800/50 backdrop-blur-md mt-6">
-              {/* Overlay Info Box */}
-              <div className="md:absolute top-6 left-6 z-10 max-w-sm bg-[#0B0F17]/95 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-2xl text-white m-4 md:m-0">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-brand-primary/20 flex items-center justify-center text-brand-primary shrink-0">
-                    <MapPin className="w-5 h-5 text-brand-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg leading-tight">Hanvrix Technologies</h4>
-                    <p className="text-xs text-gray-400 font-medium">Salem, Tamil Nadu, India</p>
+                  <div className="relative space-y-6 before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200">
+                    {nextSteps.map((step) => (
+                      <div key={step.num} className="relative pl-11">
+                        <span className="absolute left-0 top-0.5 w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center font-mono text-xs font-bold text-primary-green">
+                          {step.num}
+                        </span>
+                        <h3 className="text-[16px] font-bold text-[#0F2D5C] leading-snug">
+                          {step.title}
+                        </h3>
+                        <p className="text-sm text-slate-600 leading-relaxed mt-1">
+                          {step.desc}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 </div>
-                <p className="text-xs text-gray-300 mb-5 leading-relaxed font-normal">
-                  Located in Salem, Tamil Nadu. Reach out to schedule an in-person meeting or software demonstration.
-                </p>
-                <a
-                  href="https://maps.google.com/?q=Salem,+Tamil+Nadu,+India"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-brand-primary hover:bg-brand-secondary text-bg-dark font-extrabold text-xs transition-all duration-300 shadow-md"
-                >
-                  <span>Get Directions on Google Maps</span>
-                  <Navigation className="w-3.5 h-3.5" />
-                </a>
-              </div>
+              </FadeIn>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              {/* Google Map iframe */}
-              <div className="w-full h-[400px] md:h-[500px]">
-                <iframe
-                  title="Hanvrix Salem Location Map"
-                  src="https://maps.google.com/maps?q=Salem,%20Tamil%20Nadu,%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen={true}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="w-full h-full"
-                ></iframe>
-              </div>
+      {/* 3. Offices & Map Locator Section (Soft Surface) */}
+      <section className="py-14 lg:py-20 bg-[#F8FAFC] border-t border-slate-200/80">
+        <div className="max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-10">
+          <FadeIn direction="up">
+            <div className="text-left max-w-3xl mb-10 lg:mb-12">
+              <span className="inline-block font-mono text-xs font-semibold text-primary-green tracking-wider uppercase mb-3">
+                Our Presence
+              </span>
+              <h2 className="text-[clamp(2rem,1.4rem+2.2vw,3.125rem)] text-[#0F2D5C] tracking-[-0.02em] leading-[1.08]">
+                <span className="block font-light">Salem, Tamil Nadu.</span>
+                <span className="block font-bold text-primary-green">
+                  And on video everywhere.
+                </span>
+              </h2>
             </div>
           </FadeIn>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left Office Info Card */}
+            <div className="lg:col-span-5 flex flex-col justify-between bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-2xs text-left space-y-6">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                  <div>
+                    <span className="font-mono text-xs font-semibold text-primary-green uppercase tracking-wider">
+                      Headquarters
+                    </span>
+                    <h3 className="text-2xl font-bold text-[#0F2D5C] mt-1">
+                      Salem Office
+                    </h3>
+                  </div>
+                  <span className="w-10 h-10 rounded-xl bg-[#DCFCE7]/80 text-primary-green flex items-center justify-center">
+                    <Navigation className="w-5 h-5" />
+                  </span>
+                </div>
+
+                <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                  Serving businesses across Salem, Erode, Tiruppur, Coimbatore,
+                  and Chennai — plus remote video consultations for clients
+                  worldwide.
+                </p>
+
+                <div className="space-y-3 pt-2 text-sm text-[#0F2D5C]">
+                  <div className="flex items-center gap-3">
+                    <MapPin className="w-4 h-4 text-primary-green shrink-0" />
+                    <span className="font-medium">
+                      Salem, Tamil Nadu 636001, India
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Clock className="w-4 h-4 text-primary-green shrink-0" />
+                    <span className="font-medium">
+                      Mon – Sat, 9:30 AM – 6:30 PM IST
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Phone className="w-4 h-4 text-primary-green shrink-0" />
+                    <a
+                      href="tel:+918838213390"
+                      className="font-bold hover:text-primary-green transition-colors"
+                    >
+                      +91 88382 13390
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="https://maps.google.com/?q=Salem,Tamil+Nadu,India"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0F2D5C] hover:bg-primary-green text-white text-sm font-semibold transition-colors w-full sm:w-fit"
+              >
+                <Navigation className="w-4 h-4" />
+                <span>Open in Google Maps</span>
+              </a>
+            </div>
+
+            {/* Right Interactive Map */}
+            <div className="lg:col-span-7 min-h-[340px] sm:min-h-[400px] rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-slate-100">
+              <iframe
+                title="Hanvrix Salem Office Location"
+                src="https://www.google.com/maps?q=Salem,Tamil+Nadu,India&output=embed"
+                className="w-full h-full min-h-[340px] sm:min-h-[400px] border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
         </div>
-      </Section>
+      </section>
     </div>
   );
 }

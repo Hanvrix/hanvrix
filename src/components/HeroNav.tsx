@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Button from "./ui/Button";
+import { MegaMenuPanel } from "./MegaMenu";
 
 /* ─── shared data ─── */
 export const menuData: Record<string, { name: string; icon: React.ReactNode; href?: string }[]> = {
@@ -441,70 +442,104 @@ export function EmbeddedNav() {
 
   return (
     <>
-      <nav className="relative z-30 flex items-center justify-between px-6 sm:px-8 lg:px-12 py-3">
-        {/* Logo */}
-        <Link href="/" className="flex items-center space-x-2 group shrink-0">
-          <div className="relative transition-transform duration-300 group-hover:scale-105">
-            <Image
-              src="/logo.png"
-              alt="Hanvrix Logo"
-              width={56}
-              height={56}
-              className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
-            />
-          </div>
-          <span className="relative inline-flex flex-col text-2xl font-black tracking-tighter text-white leading-none">
-            <span>
-              HANVRIX<span className="text-brand-primary">.</span>
+      <nav
+        onMouseLeave={() => setActiveDropdown(null)}
+        className="relative z-50 flex items-center justify-between px-6 sm:px-8 lg:px-12 py-3"
+      >
+        {/* Left: Logo + Vertical Divider + Nav Menus */}
+        <div className="flex items-center gap-5 lg:gap-7 min-w-0">
+          {/* Logo */}
+          <Link href="/" className="flex items-center space-x-2 group shrink-0">
+            <div className="relative transition-transform duration-300 group-hover:scale-105">
+              <Image
+                src="/logo.png"
+                alt="Hanvrix Logo"
+                width={56}
+                height={56}
+                className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
+              />
+            </div>
+            <span className="relative inline-flex flex-col text-2xl font-black tracking-tighter text-white leading-none">
+              <span>
+                HANVRIX<span className="text-brand-primary">.</span>
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-[2.5px] rounded-full mt-1"
+                style={{
+                  width: "56%",
+                  marginLeft: "44%",
+                  background: "linear-gradient(90deg, #15803D 0%, #22C55E 40%, transparent 100%)",
+                  boxShadow: "0 0 8px rgba(34, 197, 94, 0.45)",
+                }}
+              />
             </span>
-            <span
-              aria-hidden="true"
-              className="h-[2.5px] rounded-full mt-1"
-              style={{
-                width: "56%",
-                marginLeft: "44%",
-                background: "linear-gradient(90deg, #15803D 0%, #22C55E 40%, transparent 100%)",
-                boxShadow: "0 0 8px rgba(34, 197, 94, 0.45)",
-              }}
-            />
-          </span>
-        </Link>
+          </Link>
 
-        {/* Center */}
-        <div className="hidden lg:flex items-center gap-1">
-          {navLinks.map((link) => {
-            if (link.name === "Products") {
+          {/* Vertical Divider Line */}
+          <span
+            aria-hidden="true"
+            className="hidden lg:block h-7 w-px bg-white/20 shrink-0"
+          />
+
+          {/* Nav Menus */}
+          <div className="hidden lg:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const isMega = link.name === "Services" || link.name === "Products";
+              const isOpen = activeDropdown === link.name;
+              const isActive = pathname === link.href || (isMega && pathname.startsWith(link.href));
+              if (isMega) {
+                return (
+                  <div
+                    key={link.name}
+                    onMouseEnter={() => setActiveDropdown(link.name)}
+                    className="py-2"
+                  >
+                    <Link
+                      href={link.href}
+                      onClick={() => setActiveDropdown(null)}
+                      className={`relative overflow-hidden group/pill flex items-center gap-1 font-semibold text-[13px] tracking-wide px-4 py-1.5 rounded-full border transition-colors duration-300 ${
+                        isActive || isOpen
+                          ? "border-brand-primary text-brand-primary bg-brand-primary/10"
+                          : "border-white/15 text-white/80 hover:border-brand-primary hover:text-white"
+                      }`}
+                    >
+                      {!(isActive || isOpen) && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 -translate-x-full group-hover/pill:translate-x-0 bg-brand-primary/20 transition-transform duration-300 ease-out rounded-full pointer-events-none"
+                        />
+                      )}
+                      <span className="relative z-10">{link.name}</span>
+                      <ChevronDown
+                        className={`relative z-10 w-3 h-3 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                      />
+                    </Link>
+                  </div>
+                );
+              }
               return (
-                <NavDropdowns
+                <Link
                   key={link.name}
-                  activeDropdown={activeDropdown}
-                  setActiveDropdown={setActiveDropdown}
-                  pathname={pathname}
-                  dark={true}
-                />
+                  href={link.href}
+                  onMouseEnter={() => setActiveDropdown(null)}
+                  className={`relative overflow-hidden group font-semibold text-[13px] tracking-wide px-4 py-1.5 rounded-full border transition-colors duration-300 ${
+                    isActive
+                      ? "border-brand-primary text-brand-primary bg-brand-primary/10"
+                      : "border-white/15 text-white/80 hover:border-brand-primary hover:text-white"
+                  }`}
+                >
+                  {!isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -translate-x-full group-hover:translate-x-0 bg-brand-primary/20 transition-transform duration-300 ease-out rounded-full pointer-events-none"
+                    />
+                  )}
+                  <span className="relative z-10">{link.name}</span>
+                </Link>
               );
-            }
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={`relative overflow-hidden group font-semibold text-[13px] tracking-wide px-4 py-1.5 rounded-full border transition-colors duration-300 ${
-                  isActive
-                    ? "border-brand-primary text-brand-primary bg-brand-primary/10"
-                    : "border-white/15 text-white/80 hover:border-brand-primary hover:text-white"
-                }`}
-              >
-                {!isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 -translate-x-full group-hover:translate-x-0 bg-brand-primary/20 transition-transform duration-300 ease-out rounded-full pointer-events-none"
-                  />
-                )}
-                <span className="relative z-10">{link.name}</span>
-              </Link>
-            );
-          })}
+            })}
+          </div>
         </div>
 
         {/* Right */}
@@ -521,6 +556,16 @@ export function EmbeddedNav() {
             </div>
           </button>
         </div>
+
+        {/* Full-Width Mega Menu for Services & Products */}
+        <AnimatePresence>
+          {(activeDropdown === "Services" || activeDropdown === "Products") && (
+            <MegaMenuPanel
+              menuKey={activeDropdown}
+              onClose={() => setActiveDropdown(null)}
+            />
+          )}
+        </AnimatePresence>
       </nav>
 
       <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />
@@ -553,58 +598,85 @@ export function StickyNav() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -70, opacity: 0 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
+            onMouseLeave={() => setActiveDropdown(null)}
             className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 sm:px-8 lg:px-12 py-2.5 bg-white/95 backdrop-blur-md shadow-md border-b border-border-light/60"
           >
-            {/* Logo */}
-            <Link href="/" className="flex items-center space-x-2 group shrink-0">
-              <div className="relative transition-transform duration-300 group-hover:scale-105">
-                <Image src="/logo.png" alt="Hanvrix Logo" width={48} height={48} className="w-11 h-11 sm:w-12 sm:h-12 object-contain" />
-              </div>
-              <span className="relative inline-flex flex-col text-xl font-black tracking-tighter text-brand-secondary leading-none">
-                <span>
-                  HANVRIX<span className="text-brand-primary">.</span>
+            {/* Left: Logo + Vertical Divider + Nav Menus */}
+            <div className="flex items-center gap-5 lg:gap-7 min-w-0">
+              {/* Logo */}
+              <Link href="/" className="flex items-center space-x-2 group shrink-0">
+                <div className="relative transition-transform duration-300 group-hover:scale-105">
+                  <Image src="/logo.png" alt="Hanvrix Logo" width={48} height={48} className="w-11 h-11 sm:w-12 sm:h-12 object-contain" />
+                </div>
+                <span className="relative inline-flex flex-col text-xl font-black tracking-tighter text-brand-secondary leading-none">
+                  <span>
+                    HANVRIX<span className="text-brand-primary">.</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="h-[2.5px] rounded-full mt-1"
+                    style={{
+                      width: "56%",
+                      marginLeft: "44%",
+                      background: "linear-gradient(90deg, #15803D 0%, #22C55E 40%, transparent 100%)",
+                      boxShadow: "0 0 8px rgba(34, 197, 94, 0.4)",
+                    }}
+                  />
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="h-[2.5px] rounded-full mt-1"
-                  style={{
-                    width: "56%",
-                    marginLeft: "44%",
-                    background: "linear-gradient(90deg, #15803D 0%, #22C55E 40%, transparent 100%)",
-                    boxShadow: "0 0 8px rgba(34, 197, 94, 0.4)",
-                  }}
-                />
-              </span>
-            </Link>
+              </Link>
 
-            {/* Center (light style) */}
-            <div className="hidden lg:flex items-center gap-1">
-              {navLinks.map((link) => {
-                if (link.name === "Products") {
+              {/* Vertical Divider Line */}
+              <span
+                aria-hidden="true"
+                className="hidden lg:block h-6 w-px bg-slate-200 shrink-0"
+              />
+
+              {/* Nav Menus (light style) */}
+              <div className="hidden lg:flex items-center gap-1">
+                {navLinks.map((link) => {
+                  const isMega = link.name === "Services" || link.name === "Products";
+                  const isOpen = activeDropdown === link.name;
+                  const isActive = pathname === link.href || (isMega && pathname.startsWith(link.href));
+                  if (isMega) {
+                    return (
+                      <div
+                        key={link.name}
+                        onMouseEnter={() => setActiveDropdown(link.name)}
+                        className="py-2"
+                      >
+                        <Link
+                          href={link.href}
+                          onClick={() => setActiveDropdown(null)}
+                          className={`inline-flex items-center gap-1 font-semibold text-[13px] tracking-wide px-4 py-1.5 transition-all duration-300 ${
+                            isActive || isOpen
+                              ? "text-brand-primary"
+                              : "text-text-secondary hover:text-brand-primary"
+                          }`}
+                        >
+                          <span>{link.name}</span>
+                          <ChevronDown
+                            className={`w-3 h-3 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                          />
+                        </Link>
+                      </div>
+                    );
+                  }
                   return (
-                    <NavDropdownsPlain
+                    <Link
                       key={link.name}
-                      activeDropdown={activeDropdown}
-                      setActiveDropdown={setActiveDropdown}
-                      pathname={pathname}
-                    />
+                      href={link.href}
+                      onMouseEnter={() => setActiveDropdown(null)}
+                      className={`font-semibold text-[13px] tracking-wide px-4 py-1.5 transition-all duration-300 ${
+                        isActive
+                          ? "text-brand-primary"
+                          : "text-text-secondary hover:text-brand-primary"
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
                   );
-                }
-                const isActive = pathname === link.href;
-                return (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    className={`font-semibold text-[13px] tracking-wide px-4 py-1.5 transition-all duration-300 ${
-                      isActive
-                        ? "text-brand-primary"
-                        : "text-text-secondary hover:text-brand-primary"
-                    }`}
-                  >
-                    {link.name}
-                  </Link>
-                );
-              })}
+                })}
+              </div>
             </div>
 
             {/* Right */}
@@ -621,6 +693,16 @@ export function StickyNav() {
                 </div>
               </button>
             </div>
+
+            {/* Full-Width Mega Menu for Services & Products */}
+            <AnimatePresence>
+              {(activeDropdown === "Services" || activeDropdown === "Products") && (
+                <MegaMenuPanel
+                  menuKey={activeDropdown}
+                  onClose={() => setActiveDropdown(null)}
+                />
+              )}
+            </AnimatePresence>
           </motion.nav>
         )}
       </AnimatePresence>

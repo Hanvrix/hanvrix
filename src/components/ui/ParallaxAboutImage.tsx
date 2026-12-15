@@ -12,66 +12,108 @@ export default function ParallaxAboutImage() {
     offset: ["start end", "end start"],
   });
 
-  // Image scroll parallax & subtle zoom
-  const rawImageY = useTransform(scrollYProgress, [0, 1], [40, -40]);
-  const imageY = useSpring(rawImageY, { stiffness: 110, damping: 22, restDelta: 0.001 });
+  const imageY = useSpring(useTransform(scrollYProgress, [0, 1], [24, -24]), {
+    stiffness: 110,
+    damping: 22,
+    restDelta: 0.001,
+  });
 
-  const rawImageScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.95, 1.04, 1]);
-  const imageScale = useSpring(rawImageScale, { stiffness: 110, damping: 24, restDelta: 0.001 });
+  const secondaryY = useSpring(useTransform(scrollYProgress, [0, 1], [36, -36]), {
+    stiffness: 120,
+    damping: 22,
+    restDelta: 0.001,
+  });
 
-  // Quote card independent scroll parallax (faster depth + subtle horizontal drift)
-  const rawQuoteY = useTransform(scrollYProgress, [0, 1], [56, -56]);
-  const quoteY = useSpring(rawQuoteY, { stiffness: 120, damping: 20, restDelta: 0.001 });
-
-  const rawQuoteX = useTransform(scrollYProgress, [0, 1], [-10, 14]);
-  const quoteX = useSpring(rawQuoteX, { stiffness: 120, damping: 22, restDelta: 0.001 });
+  const cardY = useSpring(useTransform(scrollYProgress, [0, 1], [18, -18]), {
+    stiffness: 120,
+    damping: 20,
+    restDelta: 0.001,
+  });
 
   return (
-    <div ref={ref} className="relative group py-4 max-w-[440px] mx-auto lg:mx-0">
+    <div ref={ref} className="relative py-2 w-full max-w-[540px] mx-auto lg:mx-0">
       <motion.div
-        style={{ y: imageY }}
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-visible bg-white shadow-sm"
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="relative pr-[clamp(2.5rem,7vw,5.5rem)] pb-[clamp(3rem,6vw,4.5rem)] max-sm:pr-0 max-sm:pb-12"
       >
-        <div className="relative overflow-hidden">
-          <motion.div style={{ scale: imageScale }}>
-            <Image
-              src="/images/about.png"
-              alt="About Hanvrix"
-              width={800}
-              height={600}
-              className="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-700"
-            />
-          </motion.div>
-          {/* Bottom-Right Solid Navy Accent Square matching reference */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:block absolute bottom-0 right-0 w-10 h-12 bg-[#0F2D5C] z-10 pointer-events-none"
-          />
-        </div>
-
-        {/* Floating Quote Card with Scroll Parallax + Ambient Float */}
+        {/* Main Primary Image (aspect 5:4) */}
         <motion.div
-          style={{ y: quoteY, x: quoteX }}
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute -bottom-4 left-4 sm:-left-4 z-20"
+          style={{ y: imageY }}
+          className="relative w-full aspect-[5/4] rounded-xl overflow-hidden shadow-md bg-slate-100"
         >
-          <motion.div
-            animate={{ y: [0, -5, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="bg-[#0F2D5C] text-white px-4 py-2.5 rounded-xl shadow-lg border border-white/15 flex items-center gap-2.5"
-          >
-            <span className="w-2 h-2 rounded-full bg-primary-green shrink-0" />
-            <p className="text-xs sm:text-sm font-semibold tracking-wide italic">
-              &ldquo;Everyday is yours&rdquo;
-            </p>
-          </motion.div>
+          <Image
+            src="/images/about.png"
+            alt="Hanvrix modern office and workspace"
+            fill
+            sizes="(max-width: 1024px) 100vw, 480px"
+            className="object-cover object-center"
+          />
+        </motion.div>
+
+        {/* Secondary Overlapping Portrait Image (bottom-right) */}
+        <motion.div
+          style={{ y: secondaryY }}
+          className="absolute right-0 bottom-0 w-[46%] aspect-[4/5] rounded-xl overflow-hidden ring-8 ring-white shadow-xl bg-slate-100 max-sm:hidden z-10"
+        >
+          <Image
+            src="/images/why-hanvrix-hero.png"
+            alt="Hanvrix engineering and client collaboration"
+            fill
+            sizes="(max-width: 1024px) 0px, 240px"
+            className="object-cover object-center"
+          />
+        </motion.div>
+
+        {/* Floating Circular Ring Counter Card (bottom-left) */}
+        <motion.div
+          style={{ y: cardY }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute left-0 sm:-left-3 bottom-3 sm:bottom-6 z-20 flex items-center gap-3.5 py-3.5 pl-4 pr-5 rounded-xl bg-white shadow-[0_14px_35px_rgba(15,45,92,0.14)] border border-slate-200/80"
+        >
+          {/* SVG Circular Progress Ring */}
+          <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
+            <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+              <circle
+                cx="60"
+                cy="60"
+                r="50"
+                fill="none"
+                stroke="#DCFCE7"
+                strokeWidth="10"
+              />
+              <motion.circle
+                cx="60"
+                cy="60"
+                r="50"
+                fill="none"
+                stroke="#16A34A"
+                strokeWidth="10"
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 0.96 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2, delay: 0.25, ease: "easeOut" }}
+              />
+            </svg>
+            <span className="absolute text-xs font-extrabold text-[#0F2D5C] tabular-nums">
+              96%
+            </span>
+          </div>
+
+          <p className="m-0 grid gap-0.5 leading-snug text-left">
+            <strong className="text-[15px] font-bold text-[#0F2D5C]">
+              Client Retention
+            </strong>
+            <span className="text-xs text-slate-500 font-normal">
+              Clients who stay, year after year
+            </span>
+          </p>
         </motion.div>
       </motion.div>
     </div>
