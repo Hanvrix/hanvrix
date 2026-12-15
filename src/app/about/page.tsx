@@ -62,9 +62,9 @@ export default function AboutPage() {
                 />
               </div>
 
-              <h2 className="w-full text-3xl sm:text-5xl lg:text-[60px] font-black text-[#0F2D5C] tracking-tight leading-[1.12]">
-                Crafting digital futures,{" "}
-                <span className="font-normal text-primary-green">
+              <h2 className="w-full text-[clamp(2.125rem,1.4rem+2.4vw,3.375rem)] text-[#0F2D5C] tracking-[-0.02em] leading-[1.08]">
+                <span className="font-light">Crafting digital futures,</span>{" "}
+                <span className="font-bold text-primary-green">
                   one project at a time.
                 </span>
               </h2>
@@ -165,8 +165,9 @@ export default function AboutPage() {
                   }}
                 />
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-[38px] xl:text-[42px] font-normal text-[#0F2D5C] tracking-tight leading-[1.24]">
-                We help businesses work better, reach more customers, and grow with confidence.
+              <h2 className="text-[clamp(1.75rem,1.25rem+1.6vw,2.625rem)] font-light text-[#0F2D5C] tracking-[-0.02em] leading-[1.16]">
+                We help businesses work better,{" "}
+                <span className="font-bold">reach more customers, and grow with confidence.</span>
               </h2>
             </div>
           </FadeIn>

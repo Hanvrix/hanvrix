@@ -12,10 +12,10 @@ interface FadeInProps {
 
 export const FadeIn = ({ children, delay = 0, className = "", direction = "up" }: FadeInProps) => {
   const directionOffset = {
-    up: { y: 60, x: 0, scale: 0.96 },
-    down: { y: -60, x: 0, scale: 0.96 },
-    left: { x: 60, y: 0, scale: 0.96 },
-    right: { x: -60, y: 0, scale: 0.96 },
+    up: { y: 22, x: 0 },
+    down: { y: -22, x: 0 },
+    left: { x: 24, y: 0 },
+    right: { x: -24, y: 0 },
   };
 
   return (
@@ -28,14 +28,11 @@ export const FadeIn = ({ children, delay = 0, className = "", direction = "up" }
         opacity: 1, 
         x: 0, 
         y: 0,
-        scale: 1 
       }}
-      viewport={{ once: true, margin: "-100px" }}
+      viewport={{ once: true, margin: "-60px" }}
       transition={{ 
-        type: "spring",
-        stiffness: 70,
-        damping: 15,
-        mass: 0.8,
+        duration: 0.55,
+        ease: [0.22, 1, 0.36, 1],
         delay: delay, 
       }}
       className={className}

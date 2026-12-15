@@ -146,7 +146,7 @@ export default function Home() {
     <div className="bg-background overflow-hidden">
       
       {/* 1. HERO SECTION — Sleek Dark Vertical-Rectangle Grid Background */}
-      <section className="relative w-full bg-[#060807] overflow-hidden">
+      <section className="relative w-full bg-[#060807] overflow-x-clip">
         {/* Separate Vertical-Rectangle Grid & Organic Fade Background */}
         <HeroGridBg />
 
@@ -359,9 +359,9 @@ export default function Home() {
                 />
               </div>
 
-              <h2 className="w-full text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px] text-[#0F2D5C] tracking-tight leading-[1.12]">
-                <span className="font-black">Making Your Business Better,</span>{" "}
-                <span className="font-normal text-primary-green">Every Day.</span>
+              <h2 className="w-full text-[clamp(2.125rem,1.4rem+2.4vw,3.375rem)] text-[#0F2D5C] tracking-[-0.02em] leading-[1.08]">
+                <span className="font-light">Making Your Business Better,</span>{" "}
+                <span className="font-bold text-primary-green">Every Day.</span>
               </h2>
 
               <p className="w-full text-base sm:text-lg lg:text-xl font-bold text-[#0F2D5C] leading-snug">
@@ -370,14 +370,14 @@ export default function Home() {
             </div>
           </FadeIn>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            {/* Left: Smaller Editorial Image with Scroll Parallax & Floating Quote */}
-            <div className="lg:col-span-4 relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left: Layered Collage with Scroll Parallax & Circular Counter */}
+            <div className="lg:col-span-5 relative">
               <ParallaxAboutImage />
             </div>
 
             {/* Right: Clean Editorial About Content */}
-            <div className="lg:col-span-8 text-left">
+            <div className="lg:col-span-7 text-left">
               <FadeIn direction="left" delay={0.1}>
                 <div className="space-y-4 max-w-3xl">
                   <div className="space-y-3.5 text-slate-600 text-sm sm:text-[18px] leading-relaxed font-normal">
@@ -492,8 +492,9 @@ export default function Home() {
                   }}
                 />
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-[38px] xl:text-[42px] font-normal text-[#0F2D5C] tracking-tight leading-[1.24]">
-                Empowering businesses across industries with website and software development &amp; digital marketing solutions
+              <h2 className="text-[clamp(1.75rem,1.25rem+1.6vw,2.625rem)] font-light text-[#0F2D5C] tracking-[-0.02em] leading-[1.16]">
+                Empowering businesses across industries with{" "}
+                <span className="font-bold">website and software development &amp; digital marketing solutions</span>
               </h2>
             </div>
           </FadeIn>
@@ -578,9 +579,9 @@ export default function Home() {
           </FadeIn>
 
           <FadeIn direction="up" delay={0.1}>
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-[1.15]">
-              <span className="font-black">Ready to Accelerate Your</span>{" "}
-              <span className="text-primary-green font-normal">Digital Growth?</span>
+            <h2 className="text-[clamp(1.875rem,1.35rem+1.8vw,2.75rem)] text-white tracking-[-0.02em] leading-[1.08]">
+              <span className="font-light">Ready to Accelerate Your</span>{" "}
+              <span className="text-primary-green font-bold">Digital Growth?</span>
             </h2>
           </FadeIn>
 

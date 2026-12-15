@@ -16,7 +16,7 @@ interface BreadcrumbHeaderProps {
 
 export default function BreadcrumbHeader({ title, pageName, parentLink }: BreadcrumbHeaderProps) {
   return (
-    <section className="relative w-full pb-10 md:pb-14 overflow-hidden bg-[#060807]">
+    <section className="relative w-full pb-10 md:pb-14 overflow-x-clip bg-[#060807]">
       {/* Separate Vertical-Rectangle Grid & Organic Fade Background — same as Home Hero */}
       <HeroGridBg />
 
